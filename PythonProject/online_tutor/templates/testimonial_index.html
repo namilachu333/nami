@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Testimonials | Magic Pink</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at top, #ff9bff, #ff69c8, #ff47b2);
+      overflow-x: hidden;
+    }
+
+    /* Twinkle effect */
+    .twinkle {
+      position: fixed;
+      width: 4px;
+      height: 4px;
+      background: white;
+      border-radius: 50%;
+      animation: twinkleAnim 3s infinite ease-in-out;
+      opacity: 0.8;
+    }
+    @keyframes twinkleAnim {
+      0% { transform: scale(1); opacity: 0.3; }
+      50% { transform: scale(1.8); opacity: 1; }
+      100% { transform: scale(1); opacity: 0.3; }
+    }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+      color: white;
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-shadow: 0 0 20px rgba(255,255,255,0.7);
+      animation: fadeIn 2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .testimonial-container {
+      width: 90%;
+      margin: auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      padding-bottom: 60px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 20px;
+      color: #fff;
+      box-shadow: 0 0 25px rgba(255,255,255,0.3);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: popIn 1.5s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .card:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 0 40px rgba(255,255,255,0.7);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      font-size: 1.6rem;
+      text-shadow: 0 0 10px rgba(255,255,255,0.8);
+    }
+
+    .card p {
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    /* Button */
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #ff41c6;
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ff8eea;
+      box-shadow: 0 0 25px white;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>✨ Student Testimonials ✨</header>
+
+  <div id="twinkle-area"></div>
+
+  <div class="testimonial-container">
+    <div class="card">
+      <h3>John Doe</h3>
+      <p>“Absolutely loved the course! The animations and clarity were next level.”</p>
+      <a href="#" class="btn">View Profile</a>
+    </div>
+
+    <div class="card">
+      <h3>Emily Rose</h3>
+      <p>“The teaching style was so smooth and easy to understand. I enjoyed every bit.”</p>
+      <a href="#" class="btn">View Profile</a>
+    </div>
+
+    <div class="card">
+      <h3>Michael Smith</h3>
+      <p>“Amazing content and friendly explanation. Perfect for beginners and pros!”</p>
+      <a href="#" class="btn">View Profile</a>
+    </div>
+
+    <div class="card">
+      <h3>Sarah Johnson</h3>
+      <p>“The UI and flow kept me engaged. I learned so much!”</p>
+      <a href="#" class="btn">View Profile</a>
+    </div>
+  </div>
+
+  <script>
+    // Generate twinkles
+    const twinkleArea = document.getElementById('twinkle-area');
+
+    for (let i = 0; i < 50; i++) {
+      let star = document.createElement('div');
+      star.classList.add('twinkle');
+      star.style.left = Math.random() * 100 + "vw";
+      star.style.top = Math.random() * 100 + "vh";
+      star.style.animationDelay = Math.random() * 3 + "s";
+      twinkleArea.appendChild(star);
+    }
+  </script>
+
+</body>
+</html>

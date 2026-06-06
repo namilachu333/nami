@@ -1,0 +1,180 @@
+<!-- dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard | Online Tutor</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #4b0082, #8a2be2);
+      margin: 0;
+      padding: 0;
+      color: #fff;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      padding: 20px;
+      text-align: center;
+      border-radius: 0 0 20px 20px;
+    }
+
+    header h1 {
+      font-size: 26px;
+      color: #ffb6ff;
+      margin-bottom: 5px;
+    }
+
+    header p {
+      font-size: 14px;
+      color: #ddd;
+    }
+
+    .dashboard {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .course-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .course-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .course-card h2 {
+      color: #ffb6ff;
+      font-size: 20px;
+    }
+
+    .progress {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 10px;
+      overflow: hidden;
+      height: 15px;
+      margin: 15px 0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #8a2be2, #ff6fff);
+      width: 65%;
+      border-radius: 10px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: linear-gradient(90deg, #ff6fff, #8a2be2);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 13px;
+      color: #ddd;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 22px;
+      }
+      .course-card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Welcome, Student!</h1>
+    <p>Track your enrolled courses and achievements</p>
+  </header>
+
+  <section class="dashboard">
+    <div class="course-card">
+      <h2>Data Science</h2>
+      <p>Progress</p>
+      <div class="progress">
+        <div class="progress-bar" style="width: data...."></div>
+      </div>
+      <p>70% completed</p>
+      <a href="../../data d/" class="btn">Continue Course</a>
+    </div>
+
+    <div class="course-card">
+      <h2>Cyber Security</h2>
+      <p>Progress</p>
+      <div class="progress">
+        <div class="progress-bar" style="width: 45.."></div>
+      </div>
+      <p>45% completed</p>
+      <a href="../../cyber d/" class="btn">Continue Course</a>
+    </div>
+<div class="course-card">
+      <h2>digital marketing</h2>
+      <p>Progress</p>
+      <div class="progress">
+        <div class="progress-bar" style="width: 45%;"></div>
+      </div>
+      <p>45% completed</p>
+      <a href="../../digital d" class="btn">Continue Course</a>
+    </div>
+
+<div class="course-card">
+      <h2>artificial intelligence</h2>
+      <p>Progress</p>
+      <div class="progress">
+        <div class="progress-bar" style="width: 45%;"></div>
+      </div>
+      <p>45% completed</p>
+      <a href="../../artificial d/" class="btn">Continue Course</a>
+    </div>
+
+    <div class="course-card">
+      <h2>Python & Django</h2>
+      <p>Progress</p>
+      <div class="progress">
+        <div class="progress-bar" style="width: 90%;"></div>
+      </div>
+      <p>Completed! </p>
+      <a href="../../python d/" class="btn">Continue Course</a>
+    </div>
+  </section>
+
+  <div class="footer">
+    <p>© 2025 Online Tutor | Learn. Grow. Achieve.</p>
+  </div>
+
+</body>
+</html>

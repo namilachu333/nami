@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback Dashboard |  Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #2c003e; /* Dark purple */
+      color: #fff;
+    }
+
+    header {
+      background: linear-gradient(90deg, #5a00b8, #a500ff);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 1rem;
+    }
+
+    /* Stats Boxes */
+    .stats {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .stat-box {
+      flex: 1 1 250px;
+      background: #4b007d;
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+      transition: 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat-box:hover {
+      background: #5c008c;
+    }
+
+    .stat-box h2 {
+      font-size: 2.5rem;
+      margin: 0;
+    }
+
+    .stat-box p {
+      margin: 0.5rem 0 0;
+      color: #ccc;
+      font-size: 1.1rem;
+    }
+
+    /* Magical pop animation */
+    @keyframes pop {
+      0% {transform: scale(0); opacity: 0;}
+      50% {transform: scale(1.2); opacity: 1;}
+      100% {transform: scale(1); opacity: 1;}
+    }
+
+    .pop {
+      animation: pop 0.6s ease-out;
+    }
+
+    /* Table */
+    .table-container {
+      max-height: 400px;
+      overflow-y: auto;
+      background: #3a0060;
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 1rem;
+      text-align: left;
+      color: #fff;
+    }
+
+    th {
+      background: #5c008c;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    tr:nth-child(even) {
+      background: #35004a;
+    }
+
+    tr:hover {
+      background: #6a00d1;
+      transition: 0.3s;
+    }
+
+    .rating {
+      font-weight: 600;
+      color: #ffb400;
+    }
+
+    .feedback-text {
+      font-size: 0.95rem;
+      color: #ccc;
+    }
+
+    .btn {
+      background: #a500ff;
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #7f00cc;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem 0;
+      color: #aaa;
+      font-size: 0.9rem;
+      margin-top: 2rem;
+    }
+
+    @media(max-width: 768px) {
+      .stats { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<header> Feedback Dashboard</header>
+
+<div class="container">
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-box pop">
+      <h2 id="good-count">0</h2>
+      <p>Good Reviews</p>
+    </div>
+    <div class="stat-box pop">
+      <h2 id="bad-count">0</h2>
+      <p>Bad Reviews</p>
+    </div>
+    <div class="stat-box pop">
+      <h2 id="total-count">0</h2>
+      <p>Total Feedback</p>
+    </div>
+  </div>
+
+  <!-- Scrollable Table -->
+  <div class="table-container">
+    <table id="feedback-table">
+      <thead>
+        <tr>
+          <th>Feedback ID</th>
+          <th>User Name</th>
+          <th>Role</th>
+          <th>Rating</th>
+          <th>Comments</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Feedback dynamically added here -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<footer>
+  © 2025 Startup Online Tutor Platform | Admin Dashboard
+</footer>
+
+<script>
+  // Sample feedback data
+  const feedbacks = [
+    {id: '#F1001', name: 'Emily', role: 'Student', rating: 5, comment: 'The tutor explained concepts clearly!', date: '11 Nov 2025'},
+    {id: '#F1002', name: 'Priya', role: 'Tutor', rating: 4, comment: 'Platform is easy to use, needs more teaching tools.', date: '10 Nov 2025'},
+    {id: '#F1003', name: 'Jane', role: 'Student', rating: 2, comment: 'Sessions lag sometimes during peak hours.', date: '09 Nov 2025'},
+    {id: '#F1004', name: 'Michael', role: 'Student', rating: 5, comment: 'Excellent guidance and support!', date: '12 Nov 2025'},
+    {id: '#F1005', name: 'Sophia', role: 'Tutor', rating: 1, comment: 'Not satisfied with the interface.', date: '13 Nov 2025'},
+  ];
+
+  const tbody = document.querySelector('#feedback-table tbody');
+  let good = 0, bad = 0;
+
+  feedbacks.forEach(fb => {
+    const tr = document.createElement('tr');
+    const ratingStars = '★'.repeat(fb.rating) + '☆'.repeat(5 - fb.rating);
+    tr.innerHTML = `
+      <td>${fb.id}</td>
+      <td>${fb.name}</td>
+      <td>${fb.role}</td>
+      <td class="rating">${ratingStars}</td>
+      <td class="feedback-text">${fb.comment}</td>
+      <td>${fb.date}</td>
+    `;
+    tbody.appendChild(tr);
+
+    if(fb.rating >= 4) good++;
+    if(fb.rating <= 2) bad++;
+  });
+
+  document.getElementById('good-count').textContent = good;
+  document.getElementById('bad-count').textContent = bad;
+  document.getElementById('total-count').textContent = feedbacks.length;
+</script>
+
+</body>
+</html>

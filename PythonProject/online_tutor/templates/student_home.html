@@ -1,0 +1,325 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Home | Online Tutor Platform</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    /* -----------------------------------------------------
+        BASE THEME COLORS
+    ----------------------------------------------------- */
+    :root {
+      --purple: #9b59b6;
+      --violet: #6a0dad;
+      --pink: #d63384;
+      --bg-main: linear-gradient(135deg, #4b0082, #8a2be2);
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: var(--bg-main);
+      color: white;
+      transition: 0.45s ease-in-out;
+    }
+
+    /* THEMES */
+    .theme-purple { --bg-main: linear-gradient(135deg,#4b0082,#9b59b6); }
+    .theme-violet { --bg-main: linear-gradient(135deg,#3a0066,#6a0dad); }
+    .theme-pink   { --bg-main: linear-gradient(135deg,#660033,#d63384); }
+
+
+    /* -----------------------------------------------------
+        HEADER NAVBAR
+    ----------------------------------------------------- */
+    header {
+      background-color: rgba(0,0,0,0.25);
+      padding: 20px 26px;
+      font-size: 24px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      background: #ff4d4d;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    header a:hover {
+      background: #ff1a1a;
+    }
+
+
+    /* -----------------------------------------------------
+        FLOATING MAGIC BOOK BUTTON
+    ----------------------------------------------------- */
+    .magic-btn {
+      position: fixed;
+      top: 18px;
+      right: 70px;
+      background: linear-gradient(135deg, #a020f0, #ff1493, #6a0dad);
+      padding: 14px 16px;
+      border-radius: 50%;
+      font-size: 22px;
+      cursor: pointer;
+      color: white;
+      box-shadow: 0 0 18px rgba(255, 0, 255, 0.6);
+      animation: glow 3s infinite alternate;
+      z-index: 2000;
+      text-decoration: none;
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 12px #ff66cc, 0 0 28px #8000ff; }
+      100% { box-shadow: 0 0 28px #ff1493, 0 0 55px #b300ff; }
+    }
+
+
+    /* -----------------------------------------------------
+        MAGIC BOOK PANEL
+    ----------------------------------------------------- */
+    .book-panel {
+      position: fixed;
+      right: -420px;
+      top: 90px;
+      width: 350px;
+      height: 420px;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 25px;
+      transition: 0.5s ease;
+      z-index: 1900;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    .book-panel.open {
+      right: 25px;
+    }
+
+    .book-panel h3 {
+      margin-top: 0;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .theme-option {
+      padding: 12px 15px;
+      margin-top: 12px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      border: 0;
+      color: white;
+      width: 100%;
+      transition: 0.3s;
+    }
+
+    .purple { background: var(--purple); }
+    .violet { background: var(--violet); }
+    .pink   { background: var(--pink); }
+
+    .theme-option:hover {
+      transform: scale(1.05);
+    }
+
+
+    /* -----------------------------------------------------
+        MAIN DASHBOARD CARD AREA
+    ----------------------------------------------------- */
+    .container {
+      max-width: 1100px;
+      margin: 50px auto;
+      padding: 35px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 20px;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #eee;
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.15);
+      border-radius: 18px;
+      padding: 22px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      background: rgba(255,255,255,0.22);
+    }
+
+    .card a {
+      background: white;
+      color: #4b0082;
+      padding: 10px 18px;
+      border-radius: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-block;
+      margin-top: 12px;
+    }
+
+    .card a:hover {
+      background: #8a2be2;
+      color: white;
+    }
+
+
+    /* -----------------------------------------------------
+        SMALL LOGOUT BUTTON (BOTTOM)
+    ----------------------------------------------------- */
+    .logout-small {
+      margin-top: 40px;
+      display: inline-block;
+      padding: 8px 16px;
+      background: #ff4d4d;
+      border-radius: 20px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .logout-small:hover {
+      background: #ff1a1a;
+    }
+
+
+    /* -----------------------------------------------------
+        FOOTER
+    ----------------------------------------------------- */
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      padding: 15px;
+      font-size: 14px;
+      color: #ddd;
+    }
+
+  </style>
+
+</head>
+<body>
+
+  <!-- MAGIC BUTTON -->
+  <div class="magic-btn" id="magicButton">📘</div>
+
+  <!-- BOOK PANEL -->
+  <div class="book-panel" id="bookPanel">
+    <h3> Magic Theme Book</h3>
+    <p style="text-align:center; opacity:0.8;">Choose your favorite theme:</p>
+
+    <button class="theme-option dark purple" onclick="changeTheme('theme-dark purple')">Purple Mode</button>
+    <button class="theme-option violet" onclick="changeTheme('theme-violet')">Violet Mode</button>
+    <button class="theme-option brown" onclick="changeTheme('theme-brown')">dark brown </button>
+  </div>
+
+
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+    <h2>Welcome Back, Student!</h2>
+    <p class="subtitle">Track your progress, continue learning, and unlock certificates</p>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Courses</h3>
+        <p>View your enrolled courses and continue learning</p>
+        <a href="../../course/">View Courses</a>
+      </div>
+
+      <div class="card">
+        <h3>Progress Tracker</h3>
+        <p>Check your learning progress</p>
+        <a href="../progress/">Tack progress </a>
+      </div>
+
+        <div class="card">
+        <h3>Study Material</h3>
+        <p>Access all your modules,notes,and exam sheet</p>
+        <a href="../study/">Access Study Resources</a>
+      </div>
+
+      <div class="card">
+        <h3>Contact Tutor,Admin,Technical Support</h3>
+        <p>Get help from Tutor,Admin,Technical Support anytime</p>
+        <a href="../contact/">Message</a>
+      </div>
+
+      <div class="card">
+        <h3>Edit Profile</h3>
+        <p>Update your personal details</p>
+        <a href="../edit/">Edit Profile</a>
+      </div>
+
+      <div class="card">
+        <h3>Live Google Meet</h3>
+        <p>Join your live class meeting</p>
+        <a href="https://meet.google.com/" target="_blank">Join Class</a>
+      </div>
+
+    </div>
+
+    <!-- SMALL LOGOUT BUTTON -->
+    <div style="text-align:center;">
+      <a href="../../logout/" class="logout-small">Logout</a>
+    </div>
+
+  </div>
+
+  <footer>
+    © 2025 Online Tutor Platform | All Rights Reserved
+  </footer>
+
+  <!-- SCRIPT -->
+  <script>
+    const magicButton = document.getElementById("magicButton");
+    const bookPanel = document.getElementById("bookPanel");
+
+    magicButton.onclick = () => {
+      bookPanel.classList.toggle("open");
+    };
+
+    function changeTheme(theme) {
+      document.body.className = "";
+      document.body.classList.add(theme);
+    }
+  </script>
+
+</body>
+</html>

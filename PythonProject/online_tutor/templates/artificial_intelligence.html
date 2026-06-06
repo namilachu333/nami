@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Artificial Intelligence — Learn</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+<style>
+:root {
+    --bg-dark: #2e005c; /* Dark Violet */
+    --bg-card: #b19cd9; /* Light Purple */
+    --accent: #d8b4fe;
+    --accent2: #9f7aea;
+    --muted: #f0e6ff;
+}
+*{ box-sizing: border-box; margin:0; padding:0; }
+body{ font-family:'Inter', sans-serif; background: linear-gradient(160deg,var(--bg-dark),var(--bg-card)); color:#fff; }
+
+/* Starry Background */
+body::before {
+  content:"";
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  pointer-events:none;
+  background: radial-gradient(#ffffff 1px, transparent 1px) 0 0,
+              radial-gradient(#ffffff 1px, transparent 1px) 25px 25px;
+  background-size: 50px 50px;
+  opacity: 0.15;
+  animation: twinkle 6s infinite linear;
+}
+@keyframes twinkle {
+  0%,100% { opacity: 0.1; }
+  50% { opacity: 0.3; }
+}
+
+.container{ max-width:900px; margin:50px auto; padding:20px; }
+
+/* Header */
+header{ display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; }
+.brand{ display:flex; align-items:center; gap:12px; }
+.logo{ width:50px; height:50px; display:grid; place-items:center; font-weight:800; border-radius:10px; background: linear-gradient(135deg,var(--accent),var(--accent2)); color:#2e005c; }
+nav a{ margin-left:14px; font-weight:600; padding:6px 10px; border-radius:8px; color:#fff; text-decoration:none; }
+nav a.cta{ background:linear-gradient(90deg,var(--accent2),var(--accent)); color:#2e005c; }
+
+/* Hero */
+.hero-card{ background: var(--bg-dark); padding:28px; border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,0.5); text-align:center; }
+.hero-card h1{ font-size:28px; margin-bottom:12px; }
+.hero-card p.lead{ color:var(--muted); margin-bottom:16px; }
+.stats{ display:flex; gap:12px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
+.stat{ background: rgba(255,255,255,0.05); padding:12px 16px; border-radius:10px; text-align:center; min-width:90px; }
+.stat strong{ display:block; font-size:18px; }
+.small{ font-size:13px; color:var(--muted); }
+.enroll{ margin-top:16px; display:inline-block; background: linear-gradient(90deg,var(--accent),var(--accent2)); padding:12px 28px; border-radius:12px; color:#2e005c; font-weight:700; text-decoration:none; transition:0.3s; }
+.enroll:hover{ transform: translateY(-2px); box-shadow:0 6px 12px rgba(0,0,0,0.4); }
+
+/* Sections */
+.section{ margin-top:36px; }
+.module{ background: rgba(255,255,255,0.08); padding:16px; border-radius:12px; margin-bottom:14px; }
+.module h3{ margin:0 0 6px 0; font-size:16px; }
+.module p{ margin:0; font-size:14px; color:var(--muted); }
+
+/* Exit Button */
+.logout-book{ display:inline-flex; align-items:center; gap:8px; padding:10px 16px; background: linear-gradient(135deg,var(--accent),var(--accent2)); color:#2e005c; font-weight:600; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.3); text-align:center; transition:0.3s; margin-top:30px; }
+.logout-book i{ font-size:18px; }
+.logout-book:hover{ transform: translateY(-2px); box-shadow:0 6px 12px rgba(0,0,0,0.5); }
+
+@media(max-width:600px){
+    .stats{ flex-direction:column; }
+    nav{ display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+    <!-- HEADER -->
+    <header>
+        <div class="brand">
+            <div class="logo">AI</div>
+            <div>
+                <div style="font-weight:800;">TrendyLearn</div>
+                <div style="font-size:12px;color:var(--muted)">Artificial Intelligence Bootcamp</div>
+            </div>
+        </div>
+        <nav>
+            <a href="#modules">Modules</a>
+            <a href="#projects">Projects</a>
+            <a href="#payment" class="cta">Enroll Now</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <div class="hero-card">
+        <h1>Artificial Intelligence Bootcamp — Beginner to Expert</h1>
+        <p class="lead">Learn AI, ML, Deep Learning, NLP, Computer Vision, and Hands-on Projects.</p>
+        <div class="stats">
+            <div class="stat"><strong>6</strong><span class="small">Months</span></div>
+            <div class="stat"><strong>150+</strong><span class="small">Hours</span></div>
+            <div class="stat"><strong>7</strong><span class="small">Projects</span></div>
+        </div>
+        <a href="../payment/" class="enroll">Scan & Pay • ₹20,000</a>
+    </div>
+
+    <!-- MODULES -->
+    <section id="modules" class="section">
+        <h2>Course Modules</h2>
+        <div class="module">Module 1: Python & AI Basics</div>
+        <div class="module">Module 2: Machine Learning</div>
+        <div class="module">Module 3: Deep Learning & Neural Networks</div>
+        <div class="module">Module 4: Natural Language Processing (NLP)</div>
+        <div class="module">Module 5: Computer Vision</div>
+        <div class="module">Module 6: AI Deployment & Projects</div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="section">
+        <h2>Capstone Projects</h2>
+        <div class="module">AI Chatbot • NLP & ML Integration</div>
+        <div class="module">Image Classifier • CNN & Transfer Learning</div>
+        <div class="module">Sentiment Analyzer • Twitter Data</div>
+        <div class="module">Object Detection • YOLOv5 Project</div>
+        <div class="module">Time-Series Forecasting • AI Predictions</div>
+    </section>
+
+    <!-- PAYMENT -->
+    <section id="payment" class="section">
+        <h2>Enroll Now</h2>
+        <p style="color:var(--muted)">Scan the QR or click below to pay and secure your seat.</p>
+        <a href="../payment/" class="enroll" style="width:100%;display:block;text-align:center;margin-top:12px;">Scan & Pay • ₹20,000</a>
+    </section>
+
+    <!-- EXIT BUTTON -->
+    <div style="text-align:center;">
+        <a href="../logout/" class="logout-book"><i class="fas fa-book"></i> Exit</a>
+    </div>
+</div>
+</body>
+</html>

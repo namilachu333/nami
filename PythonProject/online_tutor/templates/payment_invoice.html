@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Invoice</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #1e0131, #4b0082);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Floating Animation */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Fade-in Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .invoice-card {
+            width: 420px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            color: #fff;
+            animation: fadeIn 1s ease-out, float 4s ease-in-out infinite;
+            box-shadow: 0px 0px 30px rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .success-icon {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            border: 4px solid #5cff9d;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 15px;
+            animation: pop 1s ease-out forwards;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .success-icon svg {
+            width: 45px;
+            height: 45px;
+            stroke: #5cff9d;
+            stroke-width: 4;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            fill: none;
+            animation: draw 1.3s ease forwards;
+        }
+
+        @keyframes draw {
+            0% { stroke-dasharray: 100; stroke-dashoffset: 100; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        .invoice-card h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.25);
+            margin: 10px 0 20px;
+        }
+
+        .details p {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        .download-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 12px;
+            background: #5cff9d;
+            color: #000;
+            border-radius: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .download-btn:hover {
+            background: #3df57d;
+            transform: scale(1.03);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="invoice-card">
+
+        <div class="success-icon">
+            <svg viewBox="0 0 24 24">
+                <path d="M5 13l4 4L19 7"></path>
+            </svg>
+        </div>
+
+        <h2>Payment Successful!</h2>
+
+        <div class="divider"></div>
+
+        <div class="details">
+
+            <p><strong>Student:</strong> </p>
+            <p><strong>Course:</strong> </p>
+            <p><strong>Amount Paid:</strong> </p>
+            <p><strong>Transaction ID:</strong> </p>
+            <p><strong>Date:</strong> </p>
+
+
+
+            <p><strong>Student:</strong> </p>
+            <p><strong>Course:</strong></p>
+            <p><strong>Amount Paid:</strong> </p>
+            <p><strong>Transaction ID:</strong></p>
+            <p><strong>Date:</strong> </p>
+
+
+        </div>
+
+        <button class="download-btn">Download Invoice PDF</button>
+
+    </div>
+
+</body>
+</html>

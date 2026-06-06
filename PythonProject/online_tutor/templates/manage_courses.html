@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutor Control Dashboard</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1b1530, #2d2250);
+      color: #f0f0f0;
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      padding: 20px;
+      background: #2c2350;
+      box-shadow: 0 0 12px rgba(255,255,255,0.1);
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.8rem;
+      color: #d7c0ff;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    .section {
+      margin-top: 20px;
+      background: #2c2345;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 3px 10px rgba(0,0,0,0.25);
+    }
+
+    .section h3 {
+      color: #d8b4ff;
+      margin-bottom: 12px;
+    }
+
+    .input-box {
+      width: 100%;
+      padding: 10px;
+      background: #3b2b5d;
+      border: none;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      color: #fff;
+    }
+
+    .action-btn {
+      background: #6f4cd4;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: 0.3s;
+      margin-top: 5px;
+    }
+
+    .action-btn:hover {
+      background: #8d63ff;
+    }
+
+    .course-box {
+      background: #3a2c5a;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 0 10px rgba(130, 100, 200, 0.3);
+    }
+
+    .course-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: #e4d1ff;
+    }
+
+    .small-btn {
+      background: #9d6bff;
+      border: none;
+      padding: 7px 12px;
+      border-radius: 6px;
+      margin-right: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .small-btn:hover {
+      background: #b37aff;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="header">
+    <h1>Tutor Control Dashboard</h1>
+    <p>Manage Classes | Notes | Zoom Meetings | Students</p>
+  </div>
+
+  <main>
+
+    <!-- Manage Courses & Zoom -->
+    <div class="section">
+      <h3>Manage Course Zoom Links</h3>
+
+      <div class="course-box">
+        <p class="course-title">Digital Marketing</p>
+        <input type="text" class="input-box" placeholder="Paste Zoom Link">
+        <button class="small-btn">Save</button>
+        <button class="small-btn">Start Class</button>
+      </div>
+
+      <div class="course-box">
+        <p class="course-title">Data Science</p>
+        <input type="text" class="input-box" placeholder="Paste Zoom Link">
+        <button class="small-btn">Save</button>
+        <button class="small-btn">Start Class</button>
+      </div>
+
+      <div class="course-box">
+        <p class="course-title">Cyber Security</p>
+        <input type="text" class="input-box" placeholder="Paste Zoom Link">
+        <button class="small-btn">Save</button>
+        <button class="small-btn">Start Class</button>
+      </div>
+
+      <div class="course-box">
+        <p class="course-title">Python & Django</p>
+        <input type="text" class="input-box" placeholder="Paste Zoom Link">
+        <button class="small-btn">Save</button>
+        <button class="small-btn">Start Class</button>
+      </div>
+
+      <div class="course-box">
+        <p class="course-title">Artificial Intelligence</p>
+        <input type="text" class="input-box" placeholder="Paste Zoom Link">
+        <button class="small-btn">Save</button>
+        <button class="small-btn">Start Class</button>
+      </div>
+
+    </div>
+
+    <!-- Upload Notes -->
+    <div class="section">
+      <h3>Upload Class Notes</h3>
+
+      <select class="input-box">
+        <option>Select Course</option>
+        <option>Digital Marketing</option>
+        <option>Data Science</option>
+        <option>Cyber Security</option>
+        <option>Python & Django</option>
+        <option>Artificial Intelligence</option>
+      </select>
+
+      <input type="file" class="input-box">
+      <button class="action-btn">Upload Notes</button>
+    </div>
+
+    <!-- Student Management -->
+    <div class="section">
+      <h3>Student Management</h3>
+
+      <button class="action-btn">View All Students</button>
+      <button class="action-btn">Check Attendance</button>
+      <button class="action-btn">View Doubts</button>
+    </div>
+
+    <!-- Announcements -->
+    <div class="section">
+      <h3>Post Announcement</h3>
+
+      <textarea class="input-box" style="height:100px;" placeholder="Type announcement..."></textarea>
+      <button class="action-btn">Post</button>
+    </div>
+
+  </main>
+
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | Online Tutor Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Reset & Body */
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, #2c003e, #4b0082);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #fff;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 450px;
+      background: rgba(255, 255, 255, 0.05);
+      padding: 40px 35px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+    }
+
+    /* Header */
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      color: #d8b3ff;
+      margin: 0;
+    }
+
+    .header p {
+      font-size: 14px;
+      color: #b19cd9;
+      margin-top: 5px;
+    }
+
+    /* Form Styles */
+    h2 {
+      text-align: center;
+      color: #e0c3ff;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      color: #d8b3ff;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid #8a2be2;
+      margin-bottom: 18px;
+      outline: none;
+      font-size: 14px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      transition: all 0.3s ease;
+    }
+
+    input::placeholder {
+      color: #d8b3ff;
+    }
+
+    input:focus, select:focus {
+      border-color: #d8b3ff;
+      box-shadow: 0 0 8px rgba(216, 179, 255, 0.4);
+    }
+
+    option {
+      color: #4b0082;
+    }
+
+    /* Button */
+    .btn {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(90deg, #8a2be2, #d8b3ff);
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(138, 43, 226, 0.5);
+    }
+
+    /* Error Messages */
+    .messages {
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    .messages li {
+      color: #ff4d6d;
+      list-style: none;
+      margin-bottom: 5px;
+      font-weight: 500;
+    }
+
+    /* Links */
+    .links {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .links a {
+      color: #d8b3ff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .links a:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: #b19cd9;
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Online Tutor Platform</h1>
+      <p>Access your personalized learning dashboard</p>
+    </div>
+
+    <h2>Login</h2>
+
+    <!-- Django Messages -->
+      <ul class="messages">
+          <li></li>
+      </ul>
+
+    <form action="../../login/" method="post" autocomplete="off">
+
+      {% csrf_token %}
+      <label>Username</label>
+      <input type="text" name="username" placeholder="Enter your username"  />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter your password"  />
+
+      <label for="role">Login As</label>
+      <select id="role" name="role" required>
+        <option value="">-- Select Role --</option>
+        <option value="Student">Student</option>
+        <option value="Tutor">Tutor</option>
+        <option value="Admin">Admin</option>
+      </select>
+
+      <button type="submit" class="btn">Login</button>
+    </form>
+
+    <div class="links">
+      <p>Don’t have an account?
+        <a href="{% url 'student_register' %}">Register as Student</a> or
+        <a href="{% url 'tutor_register' %}">Register as Tutor</a>
+      </p>
+    </div>
+
+    <div class="footer">
+      <p>© 2025 Online Tutor Platform | Learn Anytime, Anywhere</p>
+    </div>
+  </div>
+</body>
+</html>

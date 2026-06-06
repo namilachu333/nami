@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Message – Jane</title>
+
+  <style>
+    /* Background Magic */
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(130deg, #ffe1ff, #ffe9f7, #fff1ff);
+      overflow-x: hidden;
+      animation: bgGlow 10s infinite alternate ease-in-out;
+    }
+
+    @keyframes bgGlow {
+      0% { background-position: 0 0; }
+      100% { background-position: 100% 100%; }
+    }
+
+    /* Floating Sparkles */
+    .sparkle {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: radial-gradient(circle, #ff9de6 0%, transparent 80%);
+      border-radius: 50%;
+      animation: floatUp 6s infinite ease-in-out;
+      opacity: 0.6;
+      filter: blur(1px);
+    }
+
+    .sparkle:nth-child(1) { left: 10%; animation-duration: 5s; }
+    .sparkle:nth-child(2) { left: 50%; animation-duration: 7s; }
+    .sparkle:nth-child(3) { left: 80%; animation-duration: 4.5s; }
+    .sparkle:nth-child(4) { left: 30%; animation-duration: 6.8s; }
+    .sparkle:nth-child(5) { left: 70%; animation-duration: 5.8s; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(120vh) scale(0.6); opacity: 0.5; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 700px;
+      margin: 80px auto;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(20px);
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 10px 45px rgba(255, 90, 160, 0.25);
+      animation: fadeIn 1.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      color: #d63384;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+
+    .course {
+      text-align: center;
+      margin-top: 3px;
+      color: #555;
+      font-size: 15px;
+      margin-bottom: 30px;
+    }
+
+    .message-box {
+      background: #fff0fb;
+      padding: 20px;
+      border-left: 5px solid #ff46be;
+      border-radius: 15px;
+      font-size: 16px;
+      color: #444;
+      animation: glowPulse 2.2s infinite alternate;
+    }
+
+    @keyframes glowPulse {
+      0% { box-shadow: 0 0 10px rgba(255, 80, 200, 0.3); }
+      100% { box-shadow: 0 0 22px rgba(255, 80, 200, 0.5); }
+    }
+
+    .label {
+      font-weight: 600;
+      color: #d63384;
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+
+    .btn-chat {
+      display: block;
+      text-align: center;
+      padding: 15px;
+      background: linear-gradient(45deg, #ff42b3, #ff7fd1);
+      color: #fff;
+      border-radius: 15px;
+      text-decoration: none;
+      font-size: 17px;
+      margin-top: 30px;
+      box-shadow: 0 8px 25px rgba(255, 80, 200, 0.3);
+      transition: 0.3s ease;
+    }
+
+    .btn-chat:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 12px 35px rgba(255, 50, 150, 0.35);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating sparkles -->
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+  <div class="sparkle"></div>
+
+  <div class="container">
+    <h2>Jane – Message</h2>
+    <div class="course">Data Science</div>
+
+    <div class="message-box">
+      <span class="label">Sent:</span>
+      "I have completed the assignment."
+    </div>
+
+    <a href="#" class="btn-chat">Open Chat</a>
+  </div>
+
+</body>
+</html>

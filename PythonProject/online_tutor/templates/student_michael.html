@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>student_michael.html</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  body{margin:0;font-family:Inter;background:#0b0c2a;color:#eaf2ff;display:flex;justify-content:center;align-items:center;min-height:100vh;overflow-x:hidden;}
+
+  .container{position:relative;width:90%;max-width:500px;padding:30px;background:rgba(255,255,255,0.05);border-radius:20px;backdrop-filter:blur(10px);box-shadow:0 0 40px rgba(0,0,0,0.5);}
+
+  .moon{position:absolute;top:-50px;right:-50px;width:120px;height:120px;background:radial-gradient(circle, #fff, #aaa);border-radius:50%;filter:blur(20px);}
+
+  .stars{position:absolute;width:2px;height:2px;background:white;border-radius:50%;animation:twinkle 3s infinite ease-in-out;}
+  @keyframes twinkle{0%,100%{opacity:0.2}50%{opacity:1}}
+
+  .profile{display:flex;gap:15px;align-items:center;margin-bottom:25px;}
+  .profile img{width:100px;height:100px;border-radius:50%;border:3px solid rgba(255,255,255,0.4);box-shadow:0 0 20px rgba(255,255,255,0.4);}
+  .profile-info h2{margin:0;font-size:24px;}
+  .profile-info p{margin:3px 0;color:#9aa4b2;}
+
+  .course-progress{margin-top:20px;display:flex;flex-direction:column;align-items:center;}
+  .circle-wrapper{position:relative;width:120px;height:120px;margin-bottom:15px;}
+  .circle-bg{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;background:rgba(255,255,255,0.1);}
+  .circle-fill{position:absolute;top:0;left:0;width:100%;height:100%;border-radius:50%;clip:rect(0px,120px,120px,60px);background:linear-gradient(90deg,#ff512f,#dd2476);transform:rotate(0deg);transform-origin:center;transition:transform 1.5s ease-in-out;}
+  .circle-fill.animate{transform:rotate(calc(360 * 0.85deg));}
+  .progress-text{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-weight:700;}
+
+  .btn{margin-top:15px;padding:10px 20px;border:none;border-radius:25px;background:linear-gradient(90deg,#8e2de2,#4a00e0);color:#fff;font-weight:600;cursor:pointer;transition:0.3s;}
+  .btn:hover{transform:scale(1.05);box-shadow:0 0 15px #4a00e0;}
+
+  @media(max-width:600px){.container{padding:20px;}.profile img{width:80px;height:80px;}.circle-wrapper{width:90px;height:90px;}}
+</style>
+</head>
+<body>
+<div class="moon"></div>
+<script>
+  for(let i=0;i<50;i++){
+    let star=document.createElement('div');
+    star.className='stars';
+    star.style.top=Math.random()*100+'vh';
+    star.style.left=Math.random()*100+'vw';
+    star.style.width=2+Math.random()*2+'px';
+    star.style.height=2+Math.random()*2+'px';
+    star.style.animationDuration=1+Math.random()*3+'s';
+    document.body.appendChild(star);
+  }
+</script>
+
+<div class="container">
+  <div class="profile">
+    <img src="https://via.placeholder.com/100" alt="Michael Photo">
+    <div class="profile-info">
+      <h2>Michael Lee</h2>
+      <p>Course: Cyber Security</p>
+      <p>Enrollment ID: STU-2025-ML-102</p>
+    </div>
+  </div>
+
+  <div class="course-progress">
+    <div class="circle-wrapper">
+      <div class="circle-bg"></div>
+      <div class="circle-fill" id="circleFill"></div>
+      <div class="progress-text">85%</div>
+    </div>
+    <button class="btn">View Course Modules</button>
+  </div>
+</div>
+
+<script>
+  // animate progress circle
+  window.onload=function(){
+    document.getElementById('circleFill').classList.add('animate');
+  };
+</script>
+</body>
+</html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Data Science — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #ffd6ec; /* soft pink */
+      --bg2: #ffd0f2; /* lighter */
+      --accent: #ff6fb5; /* bright pink */
+      --accent-2: #ff8fc2; /* secondary */
+      --muted: #6b6b78;
+      --glass: rgba(255,255,255,0.55);
+      --shadow: 0 8px 30px rgba(255,111,181,0.18);
+      --card-radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 600px at 10% 10%, #fff6fb 0%, var(--bg1) 18%, var(--bg2) 40%), linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.3) 100%);
+      color:#222;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px;
+    }
+
+    .dashboard{
+      width:980px;
+      max-width:95%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.65), rgba(255,255,255,0.5));
+      border-radius:24px;
+      padding:28px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px) saturate(120%);
+      border: 1px solid rgba(255,255,255,0.6);
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* decorative sparkles */
+    .sparkles{position:absolute; inset:0; pointer-events:none;}
+    .sparkles::before, .sparkles::after{
+      content:''; position:absolute; width:420px; height:420px; border-radius:50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.55), rgba(255,255,255,0) 40%);
+      transform:translate(-50px,-120px) rotate(20deg); opacity:0.9; filter:blur(18px);
+    }
+    .sparkles::after{right:-120px; top:-70px; width:260px; height:260px; transform:none; opacity:0.5}
+
+    .header{
+      display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:18px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:14px;
+    }
+    .logo{
+      width:56px; height:56px; border-radius:12px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:20px; box-shadow:0 8px 18px rgba(255,111,181,0.25);
+    }
+    h1{margin:0; font-size:18px; letter-spacing:0.2px}
+    p.sub{margin:0;color:var(--muted); font-size:13px}
+
+    .content{
+      display:flex; gap:26px; align-items:center;
+    }
+
+    /* left card */
+    .card{
+      flex:0 0 360px; background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.5));
+      border-radius:var(--card-radius); padding:20px; box-shadow:0 10px 30px rgba(0,0,0,0.06);
+      border:1px solid rgba(255,255,255,0.55);
+      position:relative;
+    }
+
+    .progress-ring{
+      width:150px; height:150px; display:flex;align-items:center;justify-content:center;margin:6px auto;
+    }
+
+    /* progress circle using conic gradient */
+    .circle{
+      width:140px;height:140px;border-radius:50%;display:grid;place-items:center;
+      background: conic-gradient(var(--accent) 0deg, var(--accent) 252deg, rgba(230,230,230,0.7) 252deg 360deg);
+      box-shadow: inset 0 -6px 20px rgba(255,111,181,0.08);
+    }
+    .circle .inner{
+      width:105px;height:105px;border-radius:50%;background:linear-gradient(180deg,#fff,#fff);display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 6px 18px rgba(0,0,0,0.06);
+    }
+    .circle .inner .percent{font-weight:700; font-size:22px; color:var(--accent-2)}
+    .circle .label{font-size:12px;color:var(--muted); margin-top:4px}
+
+    .meta{ text-align:center; margin-top:12px }
+    .meta h3{margin:6px 0 2px 0}
+    .meta p{margin:0;color:var(--muted); font-size:13px}
+
+    /* right area */
+    .right{
+      flex:1; display:flex; flex-direction:column; gap:16px;
+    }
+
+    .progress-row{
+      background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.45)); padding:16px; border-radius:14px; border:1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 8px 18px rgba(255,111,181,0.06);
+    }
+    .progress-row h4{margin:0 0 8px 0}
+    .bar{
+      height:14px; width:100%; background:linear-gradient(90deg,#fff,#fff); border-radius:10px; position:relative; overflow:hidden; border:1px solid rgba(0,0,0,0.06);
+    }
+    .bar > .fill{
+      height:100%; width:70%; border-radius:10px; background:linear-gradient(90deg,var(--accent), var(--accent-2)); box-shadow:0 6px 18px rgba(255,111,181,0.14); transition:width 800ms cubic-bezier(.2,.9,.2,1);
+    }
+    .bar .label{position:absolute; right:12px; top:50%; transform:translateY(-50%); font-weight:600; font-size:12px; color:white}
+
+    .stats{ display:flex; gap:12px; }
+    .stat{flex:1; background:rgba(255,255,255,0.6); padding:12px; border-radius:10px; text-align:center; border:1px solid rgba(255,255,255,0.5)}
+    .stat h5{margin:4px 0 0 0}
+    .stat p{margin:0;color:var(--muted); font-size:12px}
+
+    .cta{ display:flex; gap:12px; align-items:center; margin-top:8px }
+    .btn{
+      padding:12px 20px; border-radius:12px; font-weight:600; border:none; cursor:pointer; font-size:14px; box-shadow:0 8px 20px rgba(255,111,181,0.12);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn-primary{ background:linear-gradient(90deg,var(--accent), var(--accent-2)); color:white }
+    .btn-ghost{ background:transparent; border:1px solid rgba(255,111,181,0.18); color:var(--accent); }
+    .btn:hover{ transform:translateY(-4px); }
+
+    /* small screens */
+    @media (max-width:820px){
+      .content{flex-direction:column;}
+      .card{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard" role="main">
+    <div class="sparkles" aria-hidden="true"></div>
+
+    <div class="header">
+      <div class="brand">
+        <div class="logo">DS</div>
+        <div>
+          <h1>Data Science</h1>
+          <p class="sub">Your personalized learning dashboard</p>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <p class="sub">Welcome back</p>
+        <strong>Namida</strong>
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="card" aria-label="course progress card">
+        <div class="progress-ring" aria-hidden="true">
+          <div class="circle" style="--p:70">
+            <div class="inner">
+              <div class="percent">70%</div>
+              <div class="label">Completed</div>
+            </div>
+          </div>
+        </div>
+        <div class="meta">
+          <h3>Data Science — Foundations</h3>
+          <p>Next module: Feature Engineering • Est. 2 hrs</p>
+        </div>
+
+        <div style="margin-top:12px; display:flex; gap:10px; justify-content:center">
+          <button class="btn btn-primary">Continue Course</button>
+          <button class="btn btn-ghost">View Syllabus</button>
+        </div>
+      </div>
+
+      <div class="right">
+        <div class="progress-row">
+          <h4>Overall Progress</h4>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
+            <div class="fill" style="width:70%"></div>
+            <div class="label">70%</div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; margin-top:10px; color:var(--muted); font-size:13px">
+            <div>Completed: <strong>14/20</strong></div>
+            <div>Streak: <strong>6 days</strong></div>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:12px; align-items:center">
+          <div class="stat">
+            <small>Avg Quiz</small>
+            <h5>86%</h5>
+            <p>Top percentile</p>
+          </div>
+          <div class="stat">
+            <small>Hours Studied</small>
+            <h5>42h</h5>
+            <p>This month</p>
+          </div>
+          <div class="stat">
+            <small>Badges</small>
+            <h5>3</h5>
+            <p>Milestones</p>
+          </div>
+        </div>
+
+        <div class="progress-row" style="display:flex; justify-content:space-between; align-items:center; gap:12px">
+          <div>
+            <h4 style="margin-bottom:6px">Next lesson</h4>
+            <p style="margin:0;color:var(--muted); font-size:13px">Feature Engineering • 20 slides • 18m</p>
+          </div>
+          <div>
+            <button class="btn btn-primary">Start Lesson</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Small accessibility + animation touches
+    document.addEventListener('DOMContentLoaded', ()=>{
+      // animate fill width from 0 to its final width
+      const fill = document.querySelector('.bar > .fill');
+      const final = fill.style.width;
+      fill.style.width = '6%';
+      setTimeout(()=> fill.style.width = final, 200);
+
+      // set circle conic gradient dynamically in case % changes
+      const circle = document.querySelector('.circle');
+      const pct = 70; // update this number to change percentage
+      const deg = Math.round((pct/100)*360);
+      circle.style.background = `conic-gradient(var(--accent) 0deg, var(--accent) ${deg}deg, rgba(230,230,230,0.75) ${deg}deg 360deg)`;
+
+      // keyboard: enter on primary button triggers click
+      const primary = document.querySelector('.btn-primary');
+      primary.addEventListener('keyup', (e)=>{ if(e.key === 'Enter') primary.click() });
+    })
+  </script>
+</body>
+</html>

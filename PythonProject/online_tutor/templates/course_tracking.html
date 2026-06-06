@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Course Tracking - Admin</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+body {
+    background: linear-gradient(to right, #1a0d2a, #2c0f4b);
+    color:#fff;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+}
+.container { width:100%; max-width:750px; }
+
+.card {
+    background:#2d144f;
+    border-radius:20px;
+    padding:30px;
+    box-shadow:0 0 30px #6c00ff80;
+}
+
+h3 {
+    text-align:center;
+    margin-bottom:20px;
+    text-shadow:0 0 10px #9c4dff;
+}
+
+/* Admin Form */
+.admin-form {
+    display:flex;
+    gap:10px;
+    margin-bottom:20px;
+}
+.admin-form input {
+    flex:1;
+    padding:10px;
+    border-radius:10px;
+    border:none;
+    outline:none;
+}
+.admin-form button {
+    padding:10px 16px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,#9c4dff,#6c00ff);
+    color:white;
+    cursor:pointer;
+    font-weight:600;
+}
+
+/* Course List */
+.scroll-box {
+    max-height:300px;
+    overflow-y:auto;
+}
+.course-item {
+    background:rgba(156,77,255,0.25);
+    padding:10px;
+    border-radius:12px;
+    margin-bottom:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    transition:0.3s;
+}
+.course-item:hover {
+    background:rgba(156,77,255,0.45);
+}
+
+.actions button {
+    margin-left:6px;
+    padding:5px 10px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:12px;
+}
+.edit { background:#00c9ff; color:black; }
+.delete { background:#ff4d6d; color:white; }
+
+.summary {
+    margin-top:15px;
+    padding-top:10px;
+    border-top:1px solid #9c4dff50;
+}
+.summary p { margin:5px 0; }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+<h3> Course Tracking (Admin Panel)</h3>
+
+<!-- Admin Add Form -->
+<div class="admin-form">
+    <input type="text" id="courseName" placeholder="Course name">
+    <input type="number" id="students" placeholder="Students">
+    <button onclick="addCourse()">Add</button>
+</div>
+
+<!-- Course List -->
+<div class="scroll-box" id="courseList"></div>
+
+<!-- Summary -->
+<div class="summary" id="summaryBox"></div>
+
+</div>
+</div>
+
+<script>
+let courses = [
+    { id:1, name:"Data Science", students:12 },
+    { id:2, name:"Digital Marketing", students:8 },
+    { id:3, name:"Python & Django", students:15 },
+    { id:4, name:"Cyber Security", students:5 },
+    { id:5, name:"Artificial Intelligence", students:7 }
+];
+
+function renderCourses() {
+    const list = document.getElementById("courseList");
+    const summary = document.getElementById("summaryBox");
+    list.innerHTML = "";
+
+    courses.forEach(course => {
+        const div = document.createElement("div");
+        div.className = "course-item";
+        div.innerHTML = `
+            <span>${course.name} : ${course.students} students</span>
+            <div class="actions">
+                <button class="edit" onclick="editCourse(${course.id})">Edit</button>
+                <button class="delete" onclick="deleteCourse(${course.id})">Delete</button>
+            </div>
+        `;
+        list.appendChild(div);
+    });
+
+    const total = courses.reduce((s,c)=>s+c.students,0);
+    summary.innerHTML = `
+        <p>Total Joined: ${total}</p>
+        <p>Completed: 18</p>
+        <p>In Progress: 23</p>
+        <p>Left: 6</p>
+    `;
+}
+
+function addCourse() {
+    const name = courseName.value.trim();
+    const students = parseInt(document.getElementById("students").value);
+    if(!name || !students) return alert("Enter valid details");
+
+    courses.push({ id:Date.now(), name, students });
+    courseName.value = "";
+    document.getElementById("students").value = "";
+    renderCourses();
+}
+
+function deleteCourse(id) {
+    courses = courses.filter(c => c.id !== id);
+    renderCourses();
+}
+
+function editCourse(id) {
+    const course = courses.find(c => c.id === id);
+    const newName = prompt("Edit course name", course.name);
+    const newStudents = prompt("Edit students", course.students);
+    if(newName && newStudents) {
+        course.name = newName;
+        course.students = parseInt(newStudents);
+        renderCourses();
+    }
+}
+
+renderCourses();
+</script>
+
+</body>
+</html>

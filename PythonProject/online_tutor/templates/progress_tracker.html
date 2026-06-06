@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Progress Tracker</title>
+<style>
+  :root{
+    --bg-dark:#1b0f3d;
+    --bg-light:#2b1960;
+    --accent1:#9b5cff;
+    --accent2:#6a43ff;
+    --glass: rgba(255,255,255,0.05);
+    --soft: rgba(255,255,255,0.08);
+    --radius:14px;
+    font-family:'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    color:#eee;
+  }
+
+  *{box-sizing:border-box;}
+  body{margin:0; min-height:100vh; background: linear-gradient(180deg,var(--bg-dark),var(--bg-light)); display:flex; justify-content:center; align-items:flex-start; padding:30px;}
+
+  .tracker-container{width:100%; max-width:900px; display:grid; grid-template-columns:1fr 300px; gap:28px;}
+
+  .main-card{
+    background:var(--bg-light);
+    border-radius:var(--radius);
+    padding:24px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.6);
+    border:1px solid rgba(255,255,255,0.03);
+  }
+
+  .circle{
+    width:120px; height:120px; border-radius:999px;
+    display:grid; place-items:center;
+    background: conic-gradient(var(--accent1) 0deg, var(--accent2) 0deg, rgba(255,255,255,0.03) 0deg);
+    box-shadow: inset 0 -6px 18px rgba(0,0,0,0.45), 0 6px 20px rgba(106,67,255,0.08);
+    margin:0 auto 20px;
+  }
+  .circle .num{font-size:26px; font-weight:700;}
+  .circle small{font-size:12px; color:#bfb8d6;}
+
+  .stat-row{display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.1);}
+  .stat-label{color:#bfb8d6; font-size:13px;}
+  .stat-value{font-weight:700;}
+
+  .progress-bar{height:12px; background:var(--glass); border-radius:999px; overflow:hidden; margin-top:6px;}
+  .progress-fill{height:100%; width:0%; border-radius:999px; background: linear-gradient(90deg,var(--accent1),var(--accent2)); transition: width 900ms ease-in-out;}
+
+  .side-card{
+    background:var(--bg-light); border-radius:var(--radius); padding:18px; border:1px solid rgba(255,255,255,0.03);
+  }
+
+  .btn{padding:8px 12px; border:none; border-radius:8px; cursor:pointer; font-weight:600; font-size:13px; color:#fff; background:linear-gradient(90deg,var(--accent1),var(--accent2)); box-shadow:0 4px 12px rgba(0,0,0,0.4);}
+  .btn.ghost{background:transparent; border:1px solid rgba(255,255,255,0.2); color:#bfb8d6;}
+  .btn-exit{background:#ff4b5c;}
+
+  h2{margin:0; font-size:18px; margin-bottom:10px;}
+  small{color:#bfb8d6;}
+</style>
+</head>
+<body>
+
+<div class="tracker-container">
+
+  <!-- Main Card -->
+  <main class="main-card">
+    <div class="circle" id="mainCircle">
+      <div>
+        <div class="num" id="mainPercent">0%</div>
+        <small>Overall Progress</small>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div>
+        <div class="stat-label">Focus</div>
+        <div class="stat-value" id="focusPercent">0%</div>
+      </div>
+      <div>
+        <div class="stat-label">Activity</div>
+        <div class="stat-value" id="activityPercent">0%</div>
+      </div>
+    </div>
+
+    <div class="stat-row">
+      <div>
+        <div class="stat-label">Exam Marks</div>
+        <div class="stat-value" id="examMarks">--</div>
+      </div>
+      <div>
+        <div class="stat-label">Grade</div>
+        <div class="stat-value" id="grade">--</div>
+      </div>
+    </div>
+
+    <div style="margin-top:15px;">
+      <div class="stat-label">Current Module Progress</div>
+      <div class="progress-bar" aria-hidden="true">
+        <div class="progress-fill" id="moduleFill"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px; display:flex; justify-content:center;">
+      <button class="btn" id="checkProgressBtn">Refresh Progress</button>
+      <button class="btn btn-exit" style="margin-left:10px;" onclick="alert('Exit Tracker')">Exit</button>
+    </div>
+  </main>
+
+  <!-- Side Card -->
+  <aside class="side-card">
+    <h2>Notes for New Student</h2>
+    <p>You can track your <strong>focus</strong>, <strong>activity</strong>, and <strong>exam performance</strong> here even if you have just joined. Your overall progress will increase as you participate and engage in future courses.</p>
+    <ul style="padding-left:20px; margin-top:10px; font-size:13px; color:#bfb8d6;">
+      <li>Focus indicates your attention level during learning.</li>
+      <li>Activity shows how often you engage with lessons.</li>
+      <li>Exam Marks & Grade will update once you attempt assessments.</li>
+    </ul>
+  </aside>
+
+</div>
+
+<script>
+const mainPercentEl = document.getElementById('mainPercent');
+const moduleFill = document.getElementById('moduleFill');
+const focusPercentEl = document.getElementById('focusPercent');
+const activityPercentEl = document.getElementById('activityPercent');
+const examMarksEl = document.getElementById('examMarks');
+const gradeEl = document.getElementById('grade');
+const mainCircle = document.getElementById('mainCircle');
+const checkBtn = document.getElementById('checkProgressBtn');
+
+function setMainProgress(overall, focus, activity, examMarks, grade){
+  mainPercentEl.textContent = overall + '%';
+  focusPercentEl.textContent = focus + '%';
+  activityPercentEl.textContent = activity + '%';
+  examMarksEl.textContent = examMarks;
+  gradeEl.textContent = grade;
+  moduleFill.style.width = overall + '%';
+
+  const deg = (overall/100)*360;
+  mainCircle.style.background = `conic-gradient(var(--accent1) ${deg}deg, rgba(255,255,255,0.03) ${deg}deg)`;
+}
+
+// Simulate initial new student data
+function simulateFetch(){
+  const overall = 0;  // Newly joined student
+  const focus = Math.floor(Math.random()*41)+40;   // 40-80%
+  const activity = Math.floor(Math.random()*41)+30; // 30-70%
+  const examMarks = '--';
+  const grade = '--';
+  setMainProgress(overall, focus, activity, examMarks, grade);
+}
+
+checkBtn.addEventListener('click', simulateFetch);
+
+// Initial load
+simulateFetch();
+</script>
+
+</body>
+</html>

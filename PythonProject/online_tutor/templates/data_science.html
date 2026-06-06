@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Data Science — Dark Purple Theme Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-dark: #1b003d;
+  --bg-card: #2c005c;
+  --muted: #c0b9e2;
+  --accent: #9f7aea;
+  --accent2: #d8b4fe;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(160deg, var(--bg-dark), var(--bg-card));
+  color: #e6eef6;
+}
+a { text-decoration: none; color: inherit; }
+
+.container { max-width: 900px; margin: 40px auto; padding: 20px; }
+
+/* Header */
+header { display:flex; justify-content: space-between; align-items:center; margin-bottom:24px; }
+.brand { display:flex; align-items:center; gap:12px; }
+.logo { width:50px; height:50px; background: linear-gradient(135deg,var(--accent),var(--accent2)); display:grid; place-items:center; font-weight:800; border-radius:10px; }
+nav a { margin-left:14px; font-weight:600; padding:6px 12px; border-radius:8px; transition:0.3s; }
+nav a:hover { opacity:0.85; }
+nav a.cta { background: linear-gradient(90deg,var(--accent2),var(--accent)); color:#1b003d; }
+
+/* Hero */
+.hero-card { background: var(--bg-card); padding:28px; border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,0.5); text-align:center; }
+h1 { margin:0 0 12px 0; font-size:28px; }
+p.lead { margin:0 0 16px 0; color: var(--muted); }
+.stats { display:flex; gap:12px; justify-content:center; margin-top:12px; flex-wrap:wrap; }
+.stat { background: rgba(255,255,255,0.05); padding:12px 16px; border-radius:10px; text-align:center; min-width:80px; }
+.stat strong { display:block; font-size:18px; }
+.enroll { padding:12px 20px; border-radius:10px; font-weight:700; background: linear-gradient(90deg,var(--accent),var(--accent2)); color:#1b003d; display:inline-block; margin-top:16px; transition:0.3s; }
+.enroll:hover { transform: translateY(-2px); box-shadow:0 6px 12px rgba(0,0,0,0.4); }
+.small { font-size:13px; color: var(--muted); }
+
+/* Sections */
+.section { margin-top:36px; }
+.module { background: rgba(255,255,255,0.03); padding:16px; border-radius:12px; margin-bottom:14px; }
+.module h3 { margin:0 0 6px 0; font-size:16px; }
+.module p { margin:0; font-size:14px; color: var(--muted); }
+
+/* Exit button */
+.logout-book {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 16px;
+  background: linear-gradient(135deg, #c084fc, #7f1dff);
+  color:#fff;
+  font-weight:600;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.3);
+  text-align:center;
+  transition:0.3s;
+  margin-top:30px;
+}
+.logout-book:hover { transform: translateY(-2px); box-shadow:0 6px 12px rgba(0,0,0,0.5); }
+
+/* Responsive */
+@media(max-width:600px){
+  .stats { flex-direction: column; }
+  nav { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- Header -->
+  <header>
+    <div class="brand">
+      <div class="logo">DS</div>
+      <div>
+        <div style="font-weight:800;">DataSciencePro</div>
+        <div style="font-size:12px;color:var(--muted);">Master Data, Build Career</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#curriculum">Curriculum</a>
+      <a href="#projects">Projects</a>
+      <a href="#payment" class="cta">Enroll Now</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero-card">
+    <h1>Data Science Bootcamp — Beginner to Pro</h1>
+    <p class="lead">Hands-on Python, ML, Deep Learning, Data Engineering, and Portfolio Projects.</p>
+
+    <div class="stats">
+      <div class="stat"><strong>6</strong><span class="small">Months</span></div>
+      <div class="stat"><strong>120+</strong><span class="small">Hours</span></div>
+      <div class="stat"><strong>6</strong><span class="small">Projects</span></div>
+    </div>
+
+    <a href="../payment/" class="enroll">Scan & Pay • ₹39,999</a>
+  </div>
+
+  <!-- Curriculum -->
+  <section id="curriculum" class="section">
+    <h2>Curriculum — What You'll Learn</h2>
+    <div class="module">
+      <h3>Module 1 — Python & Data Wrangling</h3>
+      <p>Core Python, NumPy, Pandas, EDA, Data Cleaning, Visualization.</p>
+    </div>
+    <div class="module">
+      <h3>Module 2 — Statistics & Probability</h3>
+      <p>Descriptive stats, probability, hypothesis testing, A/B testing.</p>
+    </div>
+    <div class="module">
+      <h3>Module 3 — Machine Learning & Deep Learning</h3>
+      <p>Supervised/Unsupervised Learning, CNNs, RNNs, Model Deployment.</p>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section">
+    <h2>Capstone Projects</h2>
+    <div class="module">Sales Forecasting • Time-Series Model</div>
+    <div class="module">Customer Segmentation • Clustering & Dashboard</div>
+    <div class="module">Image Classifier • Transfer Learning</div>
+  </section>
+
+  <!-- Payment -->
+  <section id="payment" class="section">
+    <h2>Enroll Now</h2>
+    <p style="color:var(--muted)">Scan the QR or click below to pay and secure your seat.</p>
+    <a href="../payment/" class="enroll" style="width:100%; display:block; text-align:center; margin-top:12px;">Scan & Pay • ₹39,999</a>
+  </section>
+
+  <!-- Exit -->
+  <div style="text-align:center;">
+    <a href="../logout/" class="logout-book">Exit</a>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cyber Security — Complete Course | TrendyLearn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --bg-dark: #1b003d;
+      --bg-card: #2c005c;
+      --muted: #c0b9e2;
+      --accent: #9f7aea;
+      --accent2: #d8b4fe;
+      --glass: rgba(255,255,255,0.04);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(160deg, var(--bg-dark), var(--bg-card));
+      color: #e6eef6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    .container { max-width: 900px; margin: 40px auto; padding: 20px; }
+
+    /* Header */
+    header { display:flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo { width:50px; height:50px; background: linear-gradient(135deg,var(--accent),var(--accent2)); display:grid; place-items:center; font-weight:800; border-radius:10px; }
+    nav a { margin-left:14px; font-weight:600; padding:6px 10px; border-radius:8px; }
+    nav a.cta { background: linear-gradient(90deg,var(--accent2),var(--accent)); color:#1b003d; }
+
+    /* Hero */
+    .hero-card { background: var(--bg-card); padding:28px; border-radius:14px; box-shadow:0 6px 20px rgba(0,0,0,0.5); }
+    h1 { margin:0 0 12px 0; font-size:28px; }
+    p.lead { margin:0 0 16px 0; color:var(--muted); }
+    .stats { display:flex; gap:12px; margin-top:12px; flex-wrap:wrap; }
+    .stat { background: rgba(255,255,255,0.05); padding:12px 16px; border-radius:10px; text-align:center; min-width:80px; }
+    .stat strong { display:block; font-size:18px; }
+    .enroll { padding:12px 20px; border-radius:10px; font-weight:700; background: linear-gradient(90deg,var(--accent),var(--accent2)); color:#1b003d; display:inline-block; margin-top:16px; transition:0.3s; }
+    .enroll:hover { transform: translateY(-2px); box-shadow:0 6px 12px rgba(0,0,0,0.4); }
+    .small { font-size:13px; color:var(--muted); }
+
+    /* Curriculum & Projects */
+    .section { margin-top:36px; }
+    .module { background: rgba(255,255,255,0.03); padding:16px; border-radius:12px; margin-bottom:14px; }
+    .module h3 { margin:0 0 6px 0; font-size:16px; }
+    .module p { margin:0; font-size:14px; color:var(--muted); }
+
+    /* Exit button */
+    .logout-book {
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:10px 16px;
+      background: linear-gradient(135deg, #c084fc, #7f1dff);
+      color:#fff;
+      font-weight:600;
+      border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.3);
+      text-align:center;
+      transition:0.3s;
+      margin-top:30px;
+    }
+    .logout-book i { font-size:18px; }
+    .logout-book:hover { transform: translateY(-2px); box-shadow:0 6px 12px rgba(0,0,0,0.5); }
+
+    @media(max-width:600px){
+      .stats { flex-direction:column; }
+      nav { display:flex; flex-direction:column; gap:8px; margin-top:12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <div class="brand">
+        <div class="logo">CS</div>
+        <div>
+          <div style="font-weight:800;">TrendyLearn</div>
+          <div style="font-size:12px;color:var(--muted)">Cyber Security • Ethical Hacking</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#modules">Modules</a>
+        <a href="#projects">Projects</a>
+        <a href="#payment" class="cta">Enroll Now</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <div class="hero-card">
+        <h1>Complete CyberSecurity & Ethical Hacking Course</h1>
+        <p class="lead">
+          Learn Ethical Hacking, Penetration Testing, Bug Bounty, Network Security,
+          Linux, Malware Analysis, and Web App Security with hands-on labs.
+        </p>
+
+        <div class="stats">
+          <div class="stat"><strong>6</strong><span class="small">Months</span></div>
+          <div class="stat"><strong>150+</strong><span class="small">Hours</span></div>
+          <div class="stat"><strong>6</strong><span class="small">Projects</span></div>
+        </div>
+         <a href="../payment/" class="enroll">Scan & Pay • ₹18,999</a>
+      </div>
+
+      <!-- MODULES -->
+      <section id="modules" class="section">
+        <h2>Course Modules</h2>
+        <div class="module">Module 1: Linux & Networking Basics</div>
+        <div class="module">Module 2: Ethical Hacking Fundamentals</div>
+        <div class="module">Module 3: Vulnerability Analysis</div>
+        <div class="module">Module 4: Web Application Pentesting (XSS, SQLi, CSRF)</div>
+        <div class="module">Module 5: Network Pentesting & Wireless Hacking</div>
+        <div class="module">Module 6: Bug Bounty & Real-World Report Writing</div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section id="projects" class="section">
+        <h2>Projects</h2>
+        <div class="module">Web App Pentesting Report</div>
+        <div class="module">Vulnerability Scanning & Fix Documentation</div>
+        <div class="module">Real-World Bug Bounty Target</div>
+      </section>
+
+      <!-- PAYMENT -->
+      <section id="payment" class="section">
+        <h2>Enroll Now</h2>
+        <p style="color:var(--muted)">Scan the QR or click below to pay and secure your seat.</p>
+         <a href="../payment/" class="enroll" style="width:100%;display:block;text-align:center;margin-top:12px;">Scan & Pay  • ₹18,999</a>
+      </section>
+
+      <!-- EXIT BUTTON -->
+       <div style="text-align:center;">
+            <a href="../logout/" class="logout-book"><i class="fas fa-book"></i> Exit</a>
+        </div>
+    </main>
+  </div>
+</body>
+</html>

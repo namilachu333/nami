@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — Tutor Messages</title>
+
+<style>
+:root {
+  --bg1: #240046;
+  --bg2: #3b007d;
+  --card: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.12);
+  --muted:#d5c4ff;
+}
+body{
+  margin:0;
+  padding:0;
+  font-family: Inter, system-ui;
+  background:linear-gradient(180deg,var(--bg1),var(--bg2));
+  color:white;
+}
+.wrap{
+  max-width:1100px;
+  margin:auto;
+  padding:20px;
+}
+
+/* Back */
+.back-btn{
+  position:fixed;
+  right:20px;
+  top:20px;
+  background:#8b5cf6;
+  padding:8px 14px;
+  border-radius:12px;
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:600;
+  transition:.3s;
+}
+.back-btn:hover{
+  background:#6d28d9;
+  transform:scale(1.05);
+}
+
+/* Layout */
+.grid{
+  display:grid;
+  grid-template-columns:350px 1fr;
+  gap:20px;
+}
+.panel{
+  background:var(--card);
+  padding:15px;
+  border-radius:12px;
+  border:1px solid var(--border);
+  backdrop-filter:blur(6px);
+}
+.msg-item{
+  background:rgba(255,255,255,0.12);
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:10px;
+  cursor:pointer;
+  transition:.3s;
+}
+.msg-item:hover{
+  background:rgba(255,255,255,0.16);
+}
+
+.msg-item .sub{
+  font-size:13px;
+  color:var(--muted);
+}
+
+textarea,input{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:0;
+  outline:0;
+  margin-bottom:10px;
+}
+
+button{
+  padding:10px 14px;
+  border-radius:10px;
+  border:0;
+  font-weight:700;
+  cursor:pointer;
+}
+button.primary{
+  background:#b388ff;
+  color:#240046;
+}
+
+.ticket-box{
+  margin-top:10px;
+  padding:10px;
+  background:white;
+  color:#280046;
+  border-radius:10px;
+}
+</style>
+
+</head>
+<body>
+
+<a href="/admin/dashboard/" class="back-btn">⬅ Back</a>
+
+<div class="wrap">
+
+  <h1>📨 Tutor Messages — Admin Panel</h1>
+  <p style="color:var(--muted);margin-top:-10px;">View and reply to messages sent by tutors</p>
+
+  <div class="grid">
+
+    <!-- LEFT: Message Inbox -->
+    <div class="panel">
+      <h3>📬 Tutor Inbox</h3>
+      <div id="inbox"></div>
+    </div>
+
+    <!-- RIGHT: Full Message + Reply -->
+    <div class="panel">
+      <h3>📄 Message Details</h3>
+
+      <div id="msgBox" style="min-height:200px;color:#ffeaff">
+        <p>Select a message to view.</p>
+      </div>
+
+      <h3 style="margin-top:15px">Reply to Tutor</h3>
+      <textarea id="replyMsg" placeholder="Type your reply..." rows="4"></textarea>
+      <button class="primary" onclick="sendReply()">Send Reply</button>
+
+      <div id="replyStatus" style="margin-top:10px;color:#c7ffe3;font-size:14px;"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+/* ---------------------------
+   FAKE STORAGE (LocalStorage)
+---------------------------- */
+const sample = [
+  {
+    id:1,
+    tutor:"Rahul Kumar",
+    email:"rahul@tutor.com",
+    topic:"Class / Course Issue",
+    ref:"DM101",
+    message:"Student not attending last 3 days. Need admin support.",
+    time:"2025-12-02 09:10 AM"
+  },
+  {
+    id:2,
+    tutor:"Anjali Singh",
+    email:"anjali@tutor.com",
+    topic:"Technical Issue",
+    ref:"None",
+    message:"Zoom link not opening for morning class.",
+    time:"2025-12-02 10:22 AM"
+  }
+];
+
+if(!localStorage.getItem('tutor_msgs')){
+  localStorage.setItem('tutor_msgs', JSON.stringify(sample));
+}
+
+/* ---------------------------
+   Load Inbox
+---------------------------- */
+function loadInbox() {
+  const data = JSON.parse(localStorage.getItem('tutor_msgs'));
+  const box = document.getElementById('inbox');
+  box.innerHTML = data.map(m => `
+      <div class="msg-item" onclick="openMsg(${m.id})">
+        <strong>${m.tutor}</strong><br>
+        <div class="sub">${m.topic} • ${m.time}</div>
+      </div>
+  `).join('');
+}
+loadInbox();
+
+/* ---------------------------
+   Open Message
+---------------------------- */
+function openMsg(id){
+  const data = JSON.parse(localStorage.getItem('tutor_msgs'));
+  const m = data.find(x => x.id === id);
+
+  document.getElementById("msgBox").innerHTML = `
+    <div class="ticket-box">
+      <strong>From:</strong> ${m.tutor}<br>
+      <strong>Email:</strong> ${m.email}<br>
+      <strong>Topic:</strong> ${m.topic}<br>
+      <strong>Reference:</strong> ${m.ref}<br>
+      <strong>Time:</strong> ${m.time}<br><br>
+      <strong>Message:</strong><br>${m.message}
+    </div>
+  `;
+
+  sessionStorage.setItem('activeMsg', id);
+}
+
+/* ---------------------------
+   Send Reply
+---------------------------- */
+function sendReply(){
+  const msgID = sessionStorage.getItem('activeMsg');
+  if(!msgID) return alert("Select a message first!");
+
+  const reply = document.getElementById("replyMsg").value.trim();
+  if(!reply) return alert("Reply message empty");
+
+  document.getElementById("replyStatus").textContent =
+    "Reply sent successfully ✔ (Not real email — demo only)";
+  document.getElementById("replyMsg").value = "";
+}
+</script>
+
+</body>
+</html>

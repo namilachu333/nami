@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses | Online Tutor Platform</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #f7f8fc;
+            color: #333;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #4e54c8, #8f94fb);
+            padding: 60px 20px;
+            text-align: center;
+            color: white;
+        }
+        .header h1 {
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* Course Section */
+        .course-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        /* Course Card */
+        .course-card {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .course-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .course-info {
+            padding: 20px;
+        }
+
+        .course-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .course-info p {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #4e54c8;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #3d42a6;
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 80px;
+            padding: 20px;
+            text-align: center;
+            background: #eceef7;
+            color: #333;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+    <h1>Explore Our Courses</h1>
+    <p>Choose the perfect course for your learning journey</p>
+</div>
+
+<!-- Course Section -->
+<div class="course-section">
+    <div class="grid">
+
+        <!-- Digital Marketing -->
+        <div class="course-card">
+            <img src="https://img.freepik.com/free-vector/digital-marketing-landing-page_33099-1726.jpg" alt="Digital Marketing">
+            <div class="course-info">
+                <h3>Digital Marketing</h3>
+                <p>Master SEO, SMM, Google Ads & more with hands-on practical training.</p>
+                <a href="/course/Digital Marketing/" class="btn">View Course</a>
+            </div>
+        </div>
+
+        <!-- Data Science -->
+        <div class="course-card">
+            <img src="https://img.freepik.com/free-vector/data-science-concept-illustration_114360-1261.jpg" alt="Data Science">
+            <div class="course-info">
+                <h3>Data Science</h3>
+                <p>Learn Python, ML, data visualization, statistics & AI fundamentals.</p>
+                <a href="/course/Data Science/" class="btn">View Course</a>
+            </div>
+        </div>
+
+        <!-- Cyber Security -->
+        <div class="course-card">
+            <img src="https://img.freepik.com/free-vector/cyber-security-illustration_114360-695.jpg" alt="Cyber Security">
+            <div class="course-info">
+                <h3>Cyber Security</h3>
+                <p>Ethical hacking, penetration testing, vulnerability analysis & more.</p>
+                <a href="/course/Cyber Security/" class="btn">View Course</a>
+            </div>
+        </div>
+
+        <!-- Python & Django -->
+        <div class="course-card">
+            <img src="https://img.freepik.com/free-vector/python-programming-language-concept_23-2147842662.jpg" alt="Python & Django">
+            <div class="course-info">
+                <h3>Python & Django</h3>
+                <p>Build full-stack web applications with Python, Django, HTML & CSS.</p>
+                <a href="/course/Python&Django/" class="btn">View Course</a>
+            </div>
+        </div>
+
+        <!-- Artificial Intelligence -->
+        <div class="course-card">
+            <img src="https://img.freepik.com/free-vector/artificial-intelligence-concept_23-2148870705.jpg" alt="AI">
+            <div class="course-info">
+                <h3>Artificial Intelligence</h3>
+                <p>Neural networks, deep learning, NLP, model training & applications.</p>
+                <a href="/course/Artificial Intelligence/" class="btn">View Course</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+    © 2025 Online Tutor Platform — Learn Anytime, Anywhere
+</div>
+
+</body>
+</html>

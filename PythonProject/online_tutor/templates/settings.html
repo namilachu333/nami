@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Settings | Online Tutor</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+/* ===== GENERAL RESET ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #5A2FFF, #8B5CF6, #C084FC);
+    min-height: 100vh;
+    padding: 40px;
+    animation: bgMove 10s infinite alternate;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 200px 200px; }
+}
+
+/* ===== PAGE TITLE ===== */
+header {
+    font-size: 42px;
+    font-weight: 700;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255,255,255,0.5);
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+    animation: fadeDown 1s ease-out;
+}
+
+@keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(255,255,255,0.3);
+    backdrop-filter: blur(12px);
+    animation: fadeUp 1s ease-out;
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== SECTION HEADINGS ===== */
+.section {
+    margin: 25px 0;
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.18);
+    box-shadow: 0 0 15px rgba(255,255,255,0.2);
+    animation: float 4s infinite ease-in-out;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+}
+
+.section h3 {
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+/* ===== INPUT STYLES ===== */
+label {
+    display: block;
+    margin: 10px 0 5px;
+    color: #f8f8f8;
+    font-weight: 500;
+    font-size: 15px;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    outline: none;
+    border: none;
+    margin-bottom: 15px;
+    background: rgba(255,255,255,0.28);
+    color: #222;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+input:focus, select:focus {
+    background: #fff;
+    box-shadow: 0 0 15px rgba(255,255,255,0.6);
+    transform: scale(1.03);
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #6D28D9, #9333EA, #A855F7);
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 20px rgba(255,255,255,0.7);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+/* ===== FOOTER ===== */
+footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #fff;
+    opacity: 0.8;
+    font-size: 14px;
+}
+</style>
+
+</head>
+<body>
+
+<header> Admin Settings Panel </header>
+
+<div class="container">
+
+    <h2 style="color:white; text-align:center; margin-bottom:20px;">Customize Your Platform</h2>
+
+    <!-- ===== CHANGE ADMIN CREDENTIALS ===== -->
+    <div class="section">
+        <h3>🔐 Change Admin Credentials</h3>
+        <form>
+            <label>New Admin Username</label>
+            <input type="text" placeholder="Enter username">
+
+            <label>New Password</label>
+            <input type="password" placeholder="Enter new password">
+
+            <label>Confirm Password</label>
+            <input type="password" placeholder="Re-enter password">
+
+            <button class="btn">Update Credentials</button>
+        </form>
+    </div>
+
+    <!-- ===== PLATFORM SETTINGS ===== -->
+    <div class="section">
+        <h3>⚙️ Platform Configuration</h3>
+        <form>
+            <label>Theme Color</label>
+            <select>
+                <option>Purple</option>
+                <option>Royal Blue</option>
+                <option>Emerald Green</option>
+                <option>Dark Mode</option>
+            </select>
+
+            <label>Email Notifications</label>
+            <select>
+                <option>Enabled</option>
+                <option>Disabled</option>
+            </select>
+
+            <button class="btn">Save Configuration</button>
+        </form>
+    </div>
+
+</div>
+
+<footer>© 2025 Online Tutor Platform | Settings Page</footer>
+
+</body>
+</html>

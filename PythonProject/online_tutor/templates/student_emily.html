@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>student_emily.html</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;padding:0;font-family:Inter;background:#0a0f2b;color:#eef1ff;overflow-x:hidden}
+.container{max-width:900px;margin:60px auto;padding:20px;position:relative}
+.profile{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.profile img{width:120px;height:120px;border-radius:50%;border:4px solid rgba(255,255,255,0.3);box-shadow:0 0 20px rgba(255,255,255,0.3)}
+.info h1{margin:0;font-size:28px}
+.info p{margin:4px 0;color:#a0a8bf}
+.progress-circle{position:relative;width:140px;height:140px;border-radius:50%;background:conic-gradient(#6c5ce7 0%,#6c5ce7 40%,rgba(255,255,255,0.1) 40%,rgba(255,255,255,0.1) 100%);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px;color:white;transition:0.6s;}
+.view-btn{margin-top:20px;padding:10px 20px;background:linear-gradient(90deg,#00cec9,#6c5ce7);border:none;border-radius:25px;color:white;font-weight:700;cursor:pointer;transition:0.3s;}
+.view-btn:hover{transform:scale(1.05);box-shadow:0 0 15px #6c5ce7}
+@media(max-width:600px){.profile{flex-direction:column;align-items:center}.progress-circle{margin-top:20px}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="profile">
+<img src="https://via.placeholder.com/120" alt="Emily Photo">
+<div class="info">
+<h1>Emily Johnson</h1>
+<p>Course: Python & Django</p>
+<p>Status: Active</p>
+</div>
+<div class="progress-circle" id="progress">0%</div>
+</div>
+<button class="view-btn">View Course Modules</button>
+</div>
+<script>
+const progressCircle = document.getElementById('progress');
+let progress = 0;
+const interval = setInterval(()=>{
+  if(progress>=40) clearInterval(interval);
+  progress++;
+  progressCircle.style.background = `conic-gradient(#6c5ce7 0% ${progress}%, rgba(255,255,255,0.1) ${progress}% 100%)`;
+  progressCircle.textContent = progress+'%';
+},30);
+</script>
+</body>
+</html>

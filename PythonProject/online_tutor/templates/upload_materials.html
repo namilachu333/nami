@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Upload Materials — Tutor Dashboard</title>
+  <style>
+    :root{
+      --bg-start:#5a3ea6;
+      --bg-end:#d16aff;
+      --muted:#f0e6ff;
+      --card-radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+      background:linear-gradient(180deg,var(--bg-start),var(--bg-end));
+      color:var(--muted);
+    }
+    .wrap{max-width:1100px;margin:28px auto;padding:20px}
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:conic-gradient(from 120deg,#ff7ab6,#d16aff,#8e5eff);
+      display:flex;align-items:center;justify-content:center;
+      font-weight:800;color:#071226;
+    }
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:18px}
+
+    .panel{
+      background:rgba(255,255,255,0.05);
+      padding:16px;
+      border-radius:var(--card-radius);
+      backdrop-filter:blur(6px);
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .drop{
+      border:2px dashed rgba(255,255,255,0.2);
+      padding:28px;
+      border-radius:12px;
+      text-align:center;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .drop.drag{background:rgba(255,255,255,0.05)}
+    input[type=file]{display:none}
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+    .file-list{margin-top:12px;display:grid;gap:10px}
+    .file-item{
+      display:flex;justify-content:space-between;align-items:center;
+      background:rgba(0,0,0,0.15);padding:10px;border-radius:10px;
+    }
+    .thumb{
+      width:56px;height:40px;border-radius:6px;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:800;
+    }
+    .progress{height:8px;border-radius:8px;background:rgba(0,0,0,0.1);overflow:hidden}
+    .progress > span{display:block;height:100%;background:linear-gradient(90deg,#ff7ab6,#d16aff)}
+
+    .btn{
+      padding:8px 12px;border-radius:10px;border:0;font-weight:700;cursor:pointer;
+      transition:0.3s;
+    }
+    .btn.ghost{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.2);
+      color:var(--muted);
+    }
+    .btn:hover{opacity:0.9}
+    .small{font-size:13px;color:var(--muted)}
+    .filters{display:flex;gap:8px;align-items:center}
+
+    .exit-btn{
+      display:inline-block;
+      padding:10px 18px;
+      border-radius:12px;
+      background:#ff5ec2;
+      color:white;
+      font-weight:600;
+      text-decoration:none;
+      margin-bottom:20px;
+      transition:0.3s;
+    }
+    .exit-btn:hover{background:#ff79d2}
+
+    @media(max-width:980px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- Exit Button -->
+    <!-- Working back Button -->
+        <style>
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #8b5cf6; /* Light violet */
+  color: white;
+  padding: 4px 10px;  /* Small size */
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background: #6d28d9; /* Dark violet on hover */
+  transform: scale(1.05);
+  border-color: #d8b4fe;
+}
+</style>
+
+<div style="text-align: center; margin-top: 10px;">
+    <a href="/tutor/dashboard/" class="back-btn">📖 Back</a>
+</div>
+    <header>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="logo">UM</div>
+        <div>
+          <h1>Upload Materials</h1>
+          <p class="lead">Share notes, assignments, videos, or projects with your students.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="small">Quick: drag & drop files here</div>
+        <button class="btn ghost" id="helpBtn">Help</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <div class="drop" id="dropArea">Drop files here or
+          <label for="fileInput" style="cursor:pointer;color:#ffd6ff;font-weight:800">browse</label>
+          <input id="fileInput" type="file" multiple accept="*/*" />
+          <div class="small">Supported: pdf, docx, pptx, mp4, mkv, jpg, png, zip</div>
+        </div>
+
+        <div class="meta">
+          <div class="filters">
+            <select id="courseSelect">
+              <option>All Courses</option>
+              <option>Artificial Intelligence</option>
+              <option>Cyber Security</option>
+              <option>Python & Django</option>
+              <option>Digital Marketing & Data Science</option>
+            </select>
+            <select id="typeSelect">
+              <option>All Types</option>
+              <option>Notes</option>
+              <option>Assignment</option>
+              <option>Video</option>
+              <option>Project</option>
+            </select>
+            <input id="search" placeholder="Search materials..." />
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn" id="uploadAll">Upload</button>
+            <button class="btn ghost" id="clearBtn">Clear</button>
+          </div>
+        </div>
+
+        <div class="file-list" id="files"></div>
+      </section>
+
+      <aside>
+        <div class="panel">
+          <strong>Recent Uploads</strong>
+          <div id="recent" style="margin-top:12px"></div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="panel">
+          <strong>Settings</strong>
+          <div style="margin-top:8px" class="small">Auto-notify students after upload</div>
+          <div style="display:flex;gap:8px;margin-top:10px">
+            <button class="btn ghost" id="toggleNotify">Toggle Notify</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer style="text-align:center;margin-top:18px;color:var(--muted)">
+      Files are stored locally in this demo. In production, connect uploads to server or cloud storage.
+    </footer>
+  </div>
+
+  <script>
+    const drop = document.getElementById('dropArea');
+    const fileInput = document.getElementById('fileInput');
+    const filesEl = document.getElementById('files');
+    const recent = document.getElementById('recent');
+    let staged = [];
+
+    function humanSize(n){
+      if(n<1024) return n+' B';
+      if(n<1024*1024) return Math.round(n/1024)+' KB';
+      return Math.round(n/1024/1024)+' MB'
+    }
+
+    function render(){
+      filesEl.innerHTML='';
+      staged.forEach((f,idx)=>{
+        const div=document.createElement('div'); div.className='file-item';
+        const ext=f.name.split('.').pop().toLowerCase();
+        const thumb=document.createElement('div'); thumb.className='thumb'; thumb.textContent=ext.toUpperCase();
+        const left=document.createElement('div'); left.style.display='flex'; left.style.gap='12px'; left.style.alignItems='center';
+        const info=document.createElement('div'); info.innerHTML=`<div style="font-weight:800">${f.name}</div><div class="small">${humanSize(f.size)} • ${f.type||'file'}</div>`;
+        left.appendChild(thumb); left.appendChild(info);
+        const right=document.createElement('div'); right.style.width='260px'; right.innerHTML=`
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <div style="flex:1"><div class="progress"><span style="width:${f.progress||0}%"></span></div></div>
+            <div style="width:64px;text-align:right">${f.progress?f.progress+'%':'0%'}</div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:8px;justify-content:flex-end">
+            <button class="btn ghost" onclick="preview(${idx})">Preview</button>
+            <button class="btn" onclick="remove(${idx})">Remove</button>
+          </div>
+        `;
+        div.appendChild(left); div.appendChild(right); filesEl.appendChild(div);
+      });
+    }
+
+    function addFiles(list){
+      for(const f of list){
+        staged.push({
+          name:f.name,
+          size:f.size,
+          type:f.type,
+          raw:f,
+          progress:0,
+          course:document.getElementById('courseSelect').value,
+          typeTag:document.getElementById('typeSelect').value
+        });
+      }
+      render();
+    }
+
+    drop.addEventListener('dragover', e=>{e.preventDefault(); drop.classList.add('drag')});
+    drop.addEventListener('dragleave', e=>{drop.classList.remove('drag')});
+    drop.addEventListener('drop', e=>{e.preventDefault(); drop.classList.remove('drag'); addFiles(e.dataTransfer.files)});
+    fileInput.addEventListener('change', e=> addFiles(e.target.files));
+
+    window.remove = function(i){staged.splice(i,1); render();}
+    window.preview = function(i){
+      const f = staged[i]; if(!f) return;
+      const ext = f.name.split('.').pop().toLowerCase();
+      if(['jpg','png','jpeg','gif'].includes(ext)){
+        const url = URL.createObjectURL(f.raw); const win = window.open(''); win.document.write(`<img src="${url}" style="max-width:100%">`)
+      } else if(['mp4','webm','mov','mkv'].includes(ext)){
+        const url = URL.createObjectURL(f.raw); const win = window.open(''); win.document.write(`<video controls src="${url}" style="width:100%;max-height:80vh"></video>`)
+      } else { alert('Preview not available for this file type (demo)') }
+    }
+
+    document.getElementById('uploadAll').addEventListener('click', ()=>{
+      if(staged.length===0) return alert('No files staged');
+      staged.forEach((f,idx)=>{
+        const interval = setInterval(()=>{
+          f.progress = Math.min(100, (f.progress||0) + Math.floor(Math.random()*20)); render();
+          if(f.progress>=100){ clearInterval(interval);
+            const el=document.createElement('div'); el.className='small'; el.textContent=`${new Date().toLocaleString()} — ${f.name}`; recent.prepend(el);
+          }
+        },300 + Math.random()*400);
+      });
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', ()=>{ if(confirm('Clear staged files?')){staged=[]; render();}});
+    document.getElementById('helpBtn').addEventListener('click', ()=>alert('Tip: In production connect the input to your backend. This demo keeps files in-memory.'));
+    document.getElementById('toggleNotify').addEventListener('click', ()=>alert('Notify toggled (demo)'));
+    render();
+  </script>
+</body>
+</html>

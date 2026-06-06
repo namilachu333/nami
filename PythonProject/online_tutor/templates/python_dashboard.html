@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python & Django Dashboard</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0d6efd, #6610f2, #6f42c1);
+      color: #fff;
+      padding: 40px;
+      text-align: center;
+    }
+    .container {
+      max-width: 520px;
+      margin: auto;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 35px;
+      border-radius: 25px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.35);
+      backdrop-filter: blur(10px);
+    }
+    h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    /* Gauge */
+    .gauge-wrapper {
+      width: 240px;
+      height: 240px;
+      margin: 25px auto;
+      position: relative;
+    }
+    .gauge {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: conic-gradient(#00e676 0% 100%, rgba(255,255,255,0.18) 100% 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .gauge-inner {
+      width: 150px;
+      height: 150px;
+      background: rgba(0, 0, 0, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .status-text {
+      font-size: 18px;
+      margin-top: 10px;
+      opacity: 0.9;
+    }
+
+    button {
+      background: #00e676;
+      color: #000;
+      border: none;
+      padding: 14px 30px;
+      font-size: 17px;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #7fffd4;
+      transform: scale(1.06);
+    }
+
+    /* Extra details */
+    .details {
+      margin-top: 25px;
+      text-align: left;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.25);
+    }
+    .details h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .details ul {
+      line-height: 1.8;
+      font-size: 15px;
+      padding-left: 20px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Python & Django</h1>
+    <p class="status-text">Progress</p>
+
+    <!-- Gauge -->
+    <div class="gauge-wrapper">
+      <div class="gauge">
+        <div class="gauge-inner">100%</div>
+      </div>
+    </div>
+
+    <button>Continue Course</button>
+
+    <!-- Detailed Info Section -->
+    <div class="details">
+      <h3>Course Breakdown</h3>
+      <ul>
+        <li>✔ Python Fundamentals</li>
+        <li>✔ Object-Oriented Programming</li>
+        <li>✔ Django Framework Basics</li>
+        <li>✔ Django Templates, URLs & Views</li>
+        <li>✔ Django Models & Database</li>
+        <li>✔ Authentication System</li>
+        <li>✔ Admin Panel Customization</li>
+        <li>✔ REST API with Django</li>
+        <li>✔ Deployment (Beginner Friendly)</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

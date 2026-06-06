@@ -1,0 +1,101 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Report | Online Tutor Platform</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #6a00ff, #c400ff, #ff00c8);
+            background-size: 300% 300%;
+            animation: magicBG 10s ease infinite;
+            color: white;
+        }
+
+        @keyframes magicBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .wrapper {
+            max-width: 600px;
+            margin: 100px auto;
+            padding: 40px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            box-shadow: 0 0 25px rgba(255,255,255,0.3);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            animation: float 4s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0); }
+        }
+
+        h1 {
+            font-size: 32px;
+            text-shadow: 0 0 15px white;
+        }
+
+        p {
+            font-size: 18px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #00ffe5, #0066ff);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 20px;
+            font-weight: 600;
+            box-shadow: 0 0 25px rgba(0,255,255,0.8);
+            animation: glow 1.5s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 15px #00ffe5; }
+            to { box-shadow: 0 0 35px #0088ff; }
+        }
+
+        .icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px #fff;
+        }
+    </style>
+
+    <!-- ICONS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="wrapper">
+        <i class="fa-solid fa-file-arrow-down icon"></i>
+        <h1>Download Your Report</h1>
+
+        <p>Your full student performance report is ready to download.<br>
+        Click the button below.</p>
+
+        <!-- This will trigger your auto-PDF generator -->
+        <a href="{% url 'download_report' %}" class="download-btn">
+            Download PDF
+        </a>
+    </div>
+
+</body>
+</html>
+

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Edit Profile — Student Panel</title>
+
+  <style>
+    :root{
+      --bg:#0b0614;
+      --card:#160b28;
+      --muted:#c7b6ff;
+      --accent1:#b37bff;
+      --accent2:#7f4bff;
+      --glow:#c19bff;
+      --radius:14px;
+      font-family:'Poppins',sans-serif;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      background:radial-gradient(circle at top, #1A0B2E, #0b0614 70%);
+      color:white;
+      padding:24px;
+      animation:fadeIn 1s ease-in-out;
+      overflow-x:hidden;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(20px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+
+    /* Magical glow animation */
+    @keyframes glowPulse{
+      0%{box-shadow:0 0px 12px rgba(179,123,255,0.28);}
+      50%{box-shadow:0 0px 22px rgba(179,123,255,0.55);}
+      100%{box-shadow:0 0px 12px rgba(179,123,255,0.28);}
+    }
+
+    /* Exit Button */
+    .exit-btn{
+      padding:8px 18px;
+      text-decoration:none;
+      background:linear-gradient(90deg,#7f4bff,#b37bff);
+      color:white;
+      font-size:13px;
+      border-radius:20px;
+      font-weight:600;
+      box-shadow:0 0 10px rgba(142,92,255,0.4);
+      animation:glowPulse 2.5s infinite;
+      transition:0.3s;
+    }
+    .exit-btn:hover{
+      transform:scale(1.05);
+    }
+
+    .wrap{
+      max-width:980px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns:1fr 300px;
+      gap:22px;
+    }
+
+    header{
+      grid-column:1/-1;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding-bottom:10px;
+    }
+
+    h1{font-size:22px;margin-bottom:4px;}
+    .lead{color:var(--muted);font-size:13px}
+
+    .card{
+      background:rgba(255,255,255,0.03);
+      border:1px solid rgba(255,255,255,0.06);
+      border-radius:var(--radius);
+      padding:20px;
+      backdrop-filter:blur(4px);
+      animation:glowPulse 4s infinite;
+    }
+
+    form{display:flex;flex-direction:column;gap:12px;}
+    label{font-size:13px;color:var(--muted);}
+    input,textarea{
+      width:100%;
+      padding:12px;
+      border-radius:12px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+      color:white;
+    }
+
+    textarea{min-height:100px;}
+
+    .btn{
+      background:linear-gradient(90deg,var(--accent1),var(--accent2));
+      padding:10px 12px;
+      border-radius:10px;
+      border:none;
+      color:white;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow:0 0 12px rgba(137,92,255,0.4);
+      transition:0.3s;
+    }
+    .btn:hover{transform:scale(1.03);}
+
+    .btn.ghost{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.12);
+      color:var(--muted);
+    }
+
+    .avatar-row{
+      display:flex;gap:12px;align-items:center;
+    }
+
+    .avatar-preview{
+      width:88px;height:88px;border-radius:12px;
+      background:linear-gradient(135deg,rgba(179,123,255,0.18),rgba(127,74,255,0.16));
+      display:grid;place-items:center;
+      font-size:28px;font-weight:700;
+    }
+
+    footer{grid-column:1/-1;margin-top:10px;font-size:13px;color:var(--muted);text-align:center;}
+
+    @media(max-width:900px){
+      .wrap{grid-template-columns:1fr;}
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- EXIT BUTTON -->
+ <style>
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #8b5cf6; /* Light violet */
+  color: white;
+  padding: 4px 10px;  /* Small size */
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background: #6d28d9; /* Dark violet on hover */
+  transform: scale(1.05);
+  border-color: #d8b4fe;
+}
+</style>
+<div style="text-align: center; margin-top: 10px;">
+    <a href="../../logout/" class="back-btn">📖 Back</a>
+</div>
+
+
+    <header>
+      <div>
+        <h1>Welcome Student — Edit Your Profile</h1>
+        <p class="lead">Manage your details, update your info & personalize your student account.</p>
+      </div>
+
+      <button class="btn" onclick="alert('Preview Mode')">Preview</button>
+    </header>
+
+    <!-- MAIN EDIT FORM -->
+    <main class="card">
+      <form id="profileForm">
+
+        <div class="avatar-row">
+          <div class="avatar-preview" id="avatarPreview">NM</div>
+          <div style="flex:1">
+            <label>Profile Photo</label>
+            <input type="file" id="avatarFile" accept="image/*">
+          </div>
+        </div>
+
+        <label>Full Name</label>
+        <input type="text" placeholder="Your Name">
+
+        <label>Username</label>
+        <input type="text" placeholder="username123">
+
+        <label>Email</label>
+        <input type="email" placeholder="you@example.com">
+
+        <label>Bio</label>
+        <textarea placeholder="Short bio—skills, interests..."></textarea>
+
+        <button class="btn" type="submit">Save Changes</button>
+      </form>
+    </main>
+
+    <!-- SIDE PANEL -->
+    <aside class="card">
+      <h3 style="margin-bottom:10px;">Profile Summary</h3>
+      <p class="lead">Live View (Auto Updates)</p>
+
+      <div style="margin-top:12px;">
+        <strong>Name:</strong> Student<br>
+        <strong>Email:</strong> you@example.com<br>
+        <strong>Username:</strong> @student<br>
+      </div>
+    </aside>
+
+    <footer>
+      © 2025 Student Panel — All Rights Reserved
+    </footer>
+
+  </div>
+
+<script>
+/* Avatar preview */
+document.getElementById("avatarFile").addEventListener("change", function(){
+  const f = this.files[0];
+  if(!f) return;
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    const box = document.getElementById("avatarPreview");
+    box.style.backgroundImage = `url(${reader.result})`;
+    box.textContent = "";
+  };
+  reader.readAsDataURL(f);
+});
+</script>
+
+</body>
+</html>

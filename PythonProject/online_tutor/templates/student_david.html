@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>student_david.html</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin:0;
+    font-family:Inter;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color:#fff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+  }
+  .container {
+    background: rgba(255,255,255,0.05);
+    padding:30px;
+    border-radius:20px;
+    backdrop-filter: blur(10px);
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow: 0 0 40px rgba(0,0,0,0.5);
+    width:90%;
+    max-width:450px;
+    text-align:center;
+    position:relative;
+  }
+  .profile-img {
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    margin-bottom:20px;
+    border:3px solid rgba(255,255,255,0.4);
+    box-shadow:0 0 20px rgba(255,255,255,0.4);
+  }
+  h2{margin:0 0 10px}
+  .course{color:#a0aec0;margin-bottom:15px}
+  .progress-circle {
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    background: conic-gradient(#6a11cb 0% 60%, rgba(255,255,255,0.1) 60% 100%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    margin:15px auto;
+    font-size:20px;
+    position:relative;
+  }
+  .view-btn {
+    display:inline-block;
+    margin-top:15px;
+    padding:10px 20px;
+    border-radius:25px;
+    background:linear-gradient(90deg,#8e2de2,#4a00e0);
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    transition:0.3s;
+  }
+  .view-btn:hover{
+    transform:scale(1.05);
+    box-shadow:0 0 15px #4a00e0;
+  }
+  /* Responsive */
+  @media(max-width:500px){
+    .container{width:95%;padding:20px}
+    .profile-img{width:100px;height:100px}
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <img class="profile-img" src="https://via.placeholder.com/120" alt="David Brown">
+    <h2>David Brown</h2>
+    <div class="course">Course: Artificial Intelligence</div>
+    <div class="progress-circle">60%</div>
+    <a class="view-btn" href="#">View Course Modules</a>
+  </div>
+</body>
+</html>

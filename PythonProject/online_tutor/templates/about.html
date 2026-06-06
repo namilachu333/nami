@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Online Tutor - About Us</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Online Tutor Platform - Learn with expert instructors">
+  <link rel="icon" href="img/favicon.ico">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Icon Fonts -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Animate.css -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet">
+
+  <style>
+    /* Root Colors */
+    :root {
+      --primary-color: #800080;
+      --secondary-color: #d19ce2;
+      --text-light: #fff;
+      --text-dark: #333;
+    }
+
+    /* Body & Background */
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #f5a9f2, #c580ff, #800080, #d19ce2);
+      background-size: 400% 400%;
+      animation: gradientBG 20s ease infinite;
+      color: var(--text-dark);
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Navbar */
+    .navbar-brand h2 {
+      font-weight: 800;
+      color: var(--primary-color);
+    }
+
+    .nav-link.active {
+      color: var(--primary-color) !important;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #f6d365, #fda085);
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(rgba(128, 0, 128, 0.7), rgba(128, 0, 128, 0.7)), url('img/header-bg.jpg') center/cover no-repeat;
+      color: #fff;
+      padding: 8rem 0;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header::after {
+      content: '';
+      position: absolute;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(255,255,255,0.15) 10%, transparent 10%);
+      animation: twinkle 15s linear infinite;
+      top: -50%;
+      left: -50%;
+      pointer-events: none;
+    }
+
+    @keyframes twinkle {
+      0% { transform: rotate(0deg) translate(0,0); }
+      100% { transform: rotate(360deg) translate(0,0); }
+    }
+
+    .page-header h1 {
+      font-size: 4rem;
+      text-shadow: 2px 2px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Services Section */
+    .service-item {
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 2rem;
+      transition: all 0.4s ease;
+      text-align: center;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+    }
+
+    .service-item:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      background: rgba(255,255,255,0.25);
+    }
+
+    .service-item i {
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      transition: all 0.3s ease;
+    }
+
+    /* About Section */
+    .about-section h1, .about-section h6 {
+      color: var(--primary-color);
+    }
+
+    .about-section img {
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      transition: transform 0.5s ease;
+    }
+
+    .about-section img:hover {
+      transform: scale(1.05);
+    }
+
+    .about-section ul li i {
+      color: var(--primary-color);
+    }
+
+    /* Footer */
+    footer {
+      background: #1c0029;
+      color: #fff;
+    }
+
+    footer a.btn-social {
+      transition: all 0.3s ease;
+    }
+
+    footer a.btn-social:hover {
+      transform: scale(1.2);
+      color: var(--primary-color);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow sticky-top p-3">
+    <a href="index.html" class="navbar-brand"><h2><i class="fa fa-book me-2"></i>Online Tutor</h2></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarCollapse">
+      <div class="navbar-nav ms-auto">
+        <a href="../../" class="nav-item nav-link">Home</a>
+        <a href="../../about/" class="nav-item nav-link active">About</a>
+        <a href="../../courses/" class="nav-item nav-link">Courses</a>
+        <a href="../../contact/" class="nav-item nav-link">Contact</a>
+      </div>
+      <a href="#" class="btn btn-primary ms-3">Join Now</a>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <div class="page-header">
+    <h1 class="animate__animated animate__fadeInDown">About Us</h1>
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb justify-content-center">
+        <li class="breadcrumb-item"><a class="text-white" href="#">Home</a></li>
+        <li class="breadcrumb-item active text-white" aria-current="page">About</li>
+      </ol>
+    </nav>
+  </div>
+
+  <!-- Services Section -->
+  <section class="container-xxl py-5">
+    <div class="container text-center">
+      <div class="row g-4">
+        <div class="col-lg-3 col-sm-6 animate__animated animate__fadeInUp" style="animation-delay:0.1s">
+          <div class="service-item">
+            <i class="fa fa-graduation-cap fa-3x mb-3"></i>
+            <h5>Skilled Instructors</h5>
+            <p>Learn from experienced tutors who specialize in your field of study.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-sm-6 animate__animated animate__fadeInUp" style="animation-delay:0.3s">
+          <div class="service-item">
+            <i class="fa fa-globe fa-3x mb-3"></i>
+            <h5>Online Classes</h5>
+            <p>Access high-quality learning from anywhere, at any time.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-sm-6 animate__animated animate__fadeInUp" style="animation-delay:0.5s">
+          <div class="service-item">
+            <i class="fa fa-home fa-3x mb-3"></i>
+            <h5>Home Projects</h5>
+            <p>Hands-on projects to help you build real-world skills from home.</p>
+          </div>
+        </div>
+        <div class="col-lg-3 col-sm-6 animate__animated animate__fadeInUp" style="animation-delay:0.7s">
+          <div class="service-item">
+            <i class="fa fa-book-open fa-3x mb-3"></i>
+            <h5>Book Library</h5>
+            <p>Get access to a vast collection of digital learning materials.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="container-xxl py-5 about-section">
+    <div class="container">
+      <div class="row g-5 align-items-center">
+        <div class="col-lg-6 animate__animated animate__fadeInLeft">
+          <img src="img/about.jpg" alt="About Online Tutor" class="img-fluid">
+        </div>
+        <div class="col-lg-6 animate__animated animate__fadeInRight">
+          <h6 class="section-title text-primary">About Us</h6>
+          <h1>Welcome to Online Tutor</h1>
+          <p>Online Tutor is your trusted platform to learn, grow, and succeed with the help of expert mentors and engaging classes.</p>
+          <ul class="list-unstyled">
+            <li><i class="fa fa-arrow-right me-2"></i>Skilled Instructors</li>
+            <li><i class="fa fa-arrow-right me-2"></i>Flexible Online Learning</li>
+            <li><i class="fa fa-arrow-right me-2"></i>International Certification</li>
+          </ul>
+          <a href="#" class="btn btn-primary mt-3">Read More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="container-fluid py-5">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-3 col-md-6">
+          <h4>Quick Links</h4>
+          <a class="btn btn-link" href="#">About Us</a>
+          <a class="btn btn-link" href="#">Contact</a>
+          <a class="btn btn-link" href="#">Privacy Policy</a>
+          <a class="btn btn-link" href="#">Terms & Conditions</a>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h4>Contact</h4>
+          <p><i class="fa fa-map-marker-alt me-2"></i>123 Street, Kerala, India</p>
+          <p><i class="fa fa-phone-alt me-2"></i>+91 98765 43210</p>
+          <p><i class="fa fa-envelope me-2"></i>info@onlinetutor.com</p>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h4>Follow Us</h4>
+          <div class="d-flex">
+            <a class="btn btn-outline-light btn-social me-2" href="#"><i class="fab fa-twitter"></i></a>
+            <a class="btn btn-outline-light btn-social me-2" href="#"><i class="fab fa-facebook-f"></i></a>
+            <a class="btn btn-outline-light btn-social me-2" href="#"><i class="fab fa-instagram"></i></a>
+            <a class="btn btn-outline-light btn-social" href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-3 col-md-6">
+          <h4>Newsletter</h4>
+          <div class="position-relative">
+            <input type="email" class="form-control py-2 ps-3 pe-5" placeholder="Your email">
+            <button class="btn btn-primary position-absolute top-0 end-0 mt-1 me-2">Sign Up</button>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-4">
+        <p>© 2025 Online Tutor | Designed by <a href="#" class="text-primary">Namida</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JS Libraries -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
+  <script>
+    new WOW().init();
+  </script>
+</body>
+
+</html>

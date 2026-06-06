@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Results Dashboard | Startup Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: #2c003e;
+    color: #fff;
+  }
+  header {
+    background: linear-gradient(90deg, #5a00b8, #a500ff);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #fff;
+  }
+  .container { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; }
+  .stats { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; }
+  .stat-box { flex: 1 1 250px; background: #4b007d; border-radius: 20px; padding: 2rem; text-align: center; box-shadow: 0 6px 15px rgba(0,0,0,0.4); transition: 0.3s; }
+  .stat-box:hover { background: #5c008c; }
+  .stat-box h2 { font-size: 2.5rem; margin: 0; color: #fff; }
+  .stat-box p { margin: 0.5rem 0 0; font-size: 1.1rem; color: #ccc; }
+  .table-container { max-height: 400px; overflow-y: auto; background: #3a0060; border-radius: 16px; padding: 1rem; box-shadow: 0 6px 15px rgba(0,0,0,0.4); }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 1rem; text-align: left; color: #fff; }
+  th { background: #5c008c; font-weight: 600; text-transform: uppercase; }
+  tr:nth-child(even) { background: #35004a; }
+  tr:hover { background: #6a00d1; transition: 0.3s; }
+  .status-pass { color: #00ff7f; font-weight: 600; }
+  .status-fail { color: #ff4d4d; font-weight: 600; }
+  .status-pending { color: #ffa500; font-weight: 600; }
+  .btn { background: #a500ff; color: #fff; padding: 0.5rem 1rem; border: none; border-radius: 8px; cursor: pointer; font-weight: 500; transition: 0.3s; }
+  .btn:hover { background: #7f00cc; }
+  footer { text-align: center; padding: 1.5rem 0; color: #aaa; font-size: 0.9rem; margin-top: 2rem; }
+  /* Popup Modal */
+  .modal { display: none; position: fixed; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.7); justify-content: center; align-items: center; }
+  .modal-content { background: #4b007d; padding: 2rem; border-radius: 12px; width: 90%; max-width: 500px; color: #fff; position: relative; }
+  .close-btn { position: absolute; top: 10px; right: 15px; cursor: pointer; font-size: 1.5rem; }
+</style>
+</head>
+<body>
+
+<header>Startup Exam Results Dashboard</header>
+
+<div class="container">
+  <!-- Stats -->
+  <div class="stats">
+    <div class="stat-box">
+      <h2>12</h2>
+      <p>Failed Sessions</p>
+    </div>
+    <div class="stat-box">
+      <h2>98%</h2>
+      <p>Topper Session</p>
+    </div>
+    <div class="stat-box">
+      <h2>72%</h2>
+      <p>Average Session</p>
+    </div>
+  </div>
+
+  <!-- Scrollable Table -->
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Exam ID</th>
+          <th>Student Name</th>
+          <th>Course</th>
+          <th>Exam Date</th>
+          <th>Score</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="examTable"></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Modal Popup -->
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal()">&times;</span>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<footer>© 2025 Startup Online Tutor Platform | Admin Dashboard</footer>
+
+<script>
+  // Sample Exam Data
+  const exams = [
+    {id:"#E1001", name:"John", course:"Digital Marketing", date:"10 Nov 2025", score:"92%", status:"Pass"},
+    {id:"#E1002", name:"Jane", course:"Data Science", date:"08 Nov 2025", score:"43%", status:"Fail"},
+    {id:"#E1003", name:"Emily", course:"Python & Django", date:"09 Nov 2025", score:"Pending", status:"Pending"},
+    {id:"#E1004", name:"Michael", course:"AI & Data Science", date:"11 Nov 2025", score:"88%", status:"Pass"},
+    {id:"#E1005", name:"Sophia", course:"Cyber Security", date:"12 Nov 2025", score:"55%", status:"Fail"},
+    {id:"#E1006", name:"David", course:"Machine Learning", date:"13 Nov 2025", score:"76%", status:"Pass"},
+    {id:"#E1007", name:"Olivia", course:"Python & Django", date:"14 Nov 2025", score:"Pending", status:"Pending"}
+  ];
+
+  // Load Table
+  const tableBody = document.getElementById("examTable");
+  exams.forEach(exam => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${exam.id}</td>
+      <td>${exam.name}</td>
+      <td>${exam.course}</td>
+      <td>${exam.date}</td>
+      <td>${exam.score}</td>
+      <td class="status-${exam.status.toLowerCase()}">${exam.status}</td>
+      <td><button class="btn" onclick='viewExam(${JSON.stringify(exam)})'>View</button></td>
+    `;
+    tableBody.appendChild(row);
+  });
+
+  // Modal Functions
+  const modal = document.getElementById("modal");
+  const modalBody = document.getElementById("modalBody");
+
+  function viewExam(exam) {
+    modal.style.display = "flex";
+    modalBody.innerHTML = `
+      <h2>Exam Details</h2>
+      <p><strong>Exam ID:</strong> ${exam.id}</p>
+      <p><strong>Student Name:</strong> ${exam.name}</p>
+      <p><strong>Course:</strong> ${exam.course}</p>
+      <p><strong>Exam Date:</strong> ${exam.date}</p>
+      <p><strong>Score:</strong> ${exam.score}</p>
+      <p><strong>Status:</strong> ${exam.status}</p>
+    `;
+  }
+
+  function closeModal() {
+    modal.style.display = "none";
+  }
+
+  // Close modal on outside click
+  window.onclick = function(e) {
+    if(e.target == modal) closeModal();
+  }
+</script>
+
+</body>
+</html>

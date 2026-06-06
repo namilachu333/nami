@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages | Instructor Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #7b2ff7, #f107a3);
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        header {
+            text-align: center;
+            padding: 50px 20px 30px 20px;
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: -20px auto 40px auto;
+            padding: 0 20px;
+        }
+
+        .chat-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .chat-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #fff;
+        }
+
+        .chat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.3);
+            border-left: 5px solid #f107a3;
+        }
+
+        .chat-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+            color: #fff;
+        }
+
+        .chat-card p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .open-chat-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #fff;
+            color: #7b2ff7;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .open-chat-btn:hover {
+            background: #f107a3;
+            color: #fff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: rgba(255,255,255,0.7);
+        }
+
+        @media (max-width: 768px) {
+            .chat-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Messages</h1>
+        <p>Communicate with your students for feedback or help.</p>
+    </header>
+
+    <div class="container">
+        <div class="chat-list">
+            <!-- Chat 1 -->
+            <div class="chat-card">
+                <h3>John Doe</h3>
+                <p>Digital Marketing - Sent: "Can you explain the SEO module again?"</p>
+                <a href="../../john m/" class="open-chat-btn"><i class="fa-solid fa-comment-dots"></i> Open Chat</a>
+            </div>
+
+            <!-- Chat 2 -->
+            <div class="chat-card">
+                <h3>Jane Smith</h3>
+                <p>Data Science - Sent: "I have completed the assignment." </p>
+                <a href="../../jane m/" class="open-chat-btn"><i class="fa-solid fa-comment-dots"></i> Open Chat</a>
+            </div>
+
+            <!-- Chat 3 -->
+            <div class="chat-card">
+                <h3>Michael Lee</h3>
+                <p>Cyber Security - Sent: "I need help with the firewall lab."</p>
+                <a href="../../michael m/" class="open-chat-btn"><i class="fa-solid fa-comment-dots"></i> Open Chat</a>
+            </div>
+
+            <!-- Chat 4 -->
+            <div class="chat-card">
+                <h3>Emily Johnson</h3>
+                <p>Python & Django - Sent: "Is the project submission deadline extended?"</p>
+                <a href="../../emily m" class="open-chat-btn"><i class="fa-solid fa-comment-dots"></i> Open Chat</a>
+            </div>
+
+            <!-- Chat 5 -->
+            <div class="chat-card">
+                <h3>David Brown</h3>
+                <p>Artificial Intelligence - Sent: "I am stuck on the AI algorithm exercise."</p>
+                <a href="../../david m/" class="open-chat-btn"><i class="fa-solid fa-comment-dots"></i> Open Chat</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 Messages Dashboard. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

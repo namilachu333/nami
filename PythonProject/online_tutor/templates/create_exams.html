@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Create Exams — Tutor Dashboard</title>
+  <style>
+    :root{
+      --bg-start:#5a3ea6;
+      --bg-end:#d16aff;
+      --muted:#f0e6ff;
+      --card-radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,Arial;
+      background:linear-gradient(180deg,var(--bg-start),var(--bg-end));
+      color:var(--muted);
+    }
+    .wrap{max-width:1100px;margin:28px auto;padding:20px}
+
+    header{display:flex;align-items:center;justify-content:space-between}
+    .logo{
+      width:56px;height:56px;border-radius:12px;
+      background:conic-gradient(from 120deg,#ff7ab6,#d16aff,#8e5eff);
+      display:flex;align-items:center;justify-content:center;font-weight:800;color:#071226;
+    }
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    .panel{
+      background:rgba(255,255,255,0.05);
+      padding:16px;border-radius:var(--card-radius);
+      backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.1);
+    }
+    .form-row{display:flex;gap:10px;margin-bottom:10px}
+    input,select,textarea{padding:10px;border-radius:8px;border:0;outline:0}
+    .small{font-size:13px;color:var(--muted)}
+    .btn{padding:8px 12px;border-radius:10px;border:0;font-weight:700;cursor:pointer;transition:0.3s}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.2);color:var(--muted)}
+    .btn:hover{opacity:0.9}
+    .question{background:#fff;color:#071226;padding:12px;border-radius:10px;margin-bottom:10px}
+    .q-actions{display:flex;gap:8px;justify-content:flex-end}
+    .preview{white-space:pre-wrap;background:rgba(7,18,42,0.8);padding:12px;border-radius:10px;margin-top:8px}
+    .exit-btn{
+      display:inline-block;
+      padding:10px 18px;
+      border-radius:12px;
+      background:#ff5ec2;
+      color:white;
+      font-weight:600;
+      text-decoration:none;
+      margin-bottom:20px;
+      transition:0.3s;
+    }
+    .exit-btn:hover{background:#ff79d2}
+    @media(max-width:980px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Exit Button -->
+     <!-- Working back Button -->
+        <style>
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #8b5cf6; /* Light violet */
+  color: white;
+  padding: 4px 10px;  /* Small size */
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background: #6d28d9; /* Dark violet on hover */
+  transform: scale(1.05);
+  border-color: #d8b4fe;
+}
+</style>
+
+<div style="text-align: center; margin-top: 10px;">
+    <a href="/tutor/dashboard/" class="back-btn">📖 Back</a>
+</div>
+
+    <header>
+      <div style="display:flex;gap:12px;align-items:center">
+        <div class="logo">CE</div>
+        <div>
+          <h1>Create Exams</h1>
+          <p class="lead">Design and schedule online tests for your students.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <div class="small">Quick: create timed quizzes or full exams</div>
+        <button class="btn ghost" id="helpBtn">Docs</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel">
+        <form id="examForm">
+          <div class="form-row">
+            <input id="title" placeholder="Exam Title (e.g. Midterm - Module 1)" style="flex:2" required />
+            <select id="course" style="width:180px">
+              <option>Artificial Intelligence</option>
+              <option>Cyber Security</option>
+              <option>Python & Django</option>
+              <option>Digital Marketing & Data Science</option>
+            </select>
+          </div>
+
+          <div class="form-row">
+            <input id="date" type="datetime-local" style="flex:1" />
+            <input id="duration" type="number" placeholder="Duration (minutes)" style="width:160px" />
+          </div>
+
+          <div style="margin-bottom:10px">
+            <label class="small">Description</label>
+            <textarea id="desc" rows="2" style="width:100%"></textarea>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <strong>Questions</strong>
+            <div style="display:flex;gap:8px">
+              <button class="btn ghost" type="button" id="importQ">Import (CSV)</button>
+              <button class="btn" type="button" id="addQ">+ Add Question</button>
+            </div>
+          </div>
+
+          <div id="questions"></div>
+
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+            <button class="btn ghost" type="button" id="saveDraft">Save Draft</button>
+            <button class="btn" type="submit">Create Exam</button>
+          </div>
+        </form>
+
+        <div id="message" class="small" style="margin-top:12px;color:var(--muted)"></div>
+      </section>
+
+      <aside>
+        <div class="panel">
+          <strong>Exam Settings</strong>
+          <div class="small" style="margin-top:8px">Auto-grade MCQs • Shuffle questions • Allow retakes</div>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">
+            <label><input type="checkbox" id="autoGrade" checked /> Auto-grade MCQs</label>
+            <label><input type="checkbox" id="shuffle" /> Shuffle Questions</label>
+            <label><input type="checkbox" id="allowRetake" /> Allow Retakes</label>
+            <label class="small">Passing Score (%) <input id="pass" type="number" value="50" style="width:80px;margin-left:8px"/></label>
+          </div>
+
+          <div style="height:12px"></div>
+
+          <div>
+            <strong>Preview</strong>
+            <div id="preview" class="preview">No questions yet.</div>
+            <div style="display:flex;gap:8px;margin-top:8px">
+              <button class="btn" id="previewBtn">Open Preview</button>
+              <button class="btn ghost" id="scheduleBtn">Schedule</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="panel">
+          <strong>Quick Actions</strong>
+          <div style="display:flex;gap:8px;margin-top:8px">
+            <button class="btn ghost" id="export">Export JSON</button>
+            <button class="btn ghost" id="duplicate">Duplicate</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer style="text-align:center;margin-top:18px;color:var(--muted)">
+      Tip: Use Import to bulk-add questions. This demo stores exams in-memory.
+    </footer>
+  </div>
+
+  <script>
+    const questionsEl = document.getElementById('questions');
+    const previewEl = document.getElementById('preview');
+    let questions = [];
+
+    function renderQuestions(){
+      questionsEl.innerHTML='';
+      if(questions.length===0){questionsEl.innerHTML='<div class="small">No questions yet. Add multiple choice or short answer.</div>'}
+      questions.forEach((q,idx)=>{
+        const div = document.createElement('div'); div.className='question';
+        div.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:800">Q${idx+1}. ${q.text}</div>
+            <div class="q-actions"><button class="btn ghost" onclick="editQ(${idx})">Edit</button><button class="btn ghost" onclick="removeQ(${idx})">Delete</button></div>
+          </div>
+          <div style="margin-top:8px">Type: <strong>${q.type}</strong> ${q.type==='mcq'? '• Options: '+q.options.join(' | ') : ''}</div>
+        `;
+        questionsEl.appendChild(div);
+      });
+      renderPreview();
+    }
+
+    function renderPreview(){
+      if(questions.length===0){previewEl.textContent='No questions yet.'; return}
+      const txt = questions.map((q,i)=>`${i+1}. (${q.type.toUpperCase()}) ${q.text}${q.type==='mcq'? '\n  Options: '+q.options.join(', ')+ '\n  Answer: '+q.answer: ''}`).join('\n\n');
+      previewEl.textContent = txt;
+    }
+
+    document.getElementById('addQ').addEventListener('click', ()=>{
+      const text = prompt('Question text:'); if(!text) return;
+      const type = prompt('Type (mcq/short):','mcq'); if(!type) return;
+      if(type==='mcq'){
+        const opts = prompt('Comma separated options (e.g. A,B,C)'); if(!opts) return;
+        const ans = prompt('Correct option (exact text from options)');
+        questions.push({text, type:'mcq', options:opts.split(',').map(s=>s.trim()), answer:ans});
+      } else {
+        questions.push({text, type:'short', answer:''});
+      }
+      renderQuestions();
+    });
+
+    window.editQ = function(i){
+      const q = questions[i]; const text = prompt('Edit question text', q.text); if(!text) return; q.text=text;
+      if(q.type==='mcq'){ const opts = prompt('Edit options (comma separated)', q.options.join(',')); if(opts) q.options = opts.split(',').map(s=>s.trim()); const ans = prompt('Correct option', q.answer); if(ans) q.answer=ans; }
+      renderQuestions();
+    }
+    window.removeQ = function(i){ if(confirm('Delete question?')){questions.splice(i,1); renderQuestions();} }
+
+    document.getElementById('examForm').addEventListener('submit', e=>{
+      e.preventDefault();
+      if(questions.length===0) return alert('Add at least one question');
+      const exam = {
+        title: document.getElementById('title').value,
+        course: document.getElementById('course').value,
+        date: document.getElementById('date').value,
+        duration: Number(document.getElementById('duration').value)||0,
+        desc: document.getElementById('desc').value,
+        settings: {autoGrade:document.getElementById('autoGrade').checked, shuffle:document.getElementById('shuffle').checked, pass: Number(document.getElementById('pass').value)||50},
+        questions
+      };
+      const exams = JSON.parse(localStorage.getItem('exams')||'[]'); exams.push(exam); localStorage.setItem('exams', JSON.stringify(exams));
+      document.getElementById('message').textContent = 'Exam created and saved to localStorage (demo).';
+      console.log('Exam created',exam);
+    });
+
+    document.getElementById('saveDraft').addEventListener('click', ()=>{
+      const draft = {title:document.getElementById('title').value, questions}; localStorage.setItem('examDraft', JSON.stringify(draft)); alert('Draft saved (localStorage)');
+    });
+
+    document.getElementById('previewBtn').addEventListener('click', ()=>{
+      alert(previewEl.textContent || 'No questions yet.');
+    });
+
+    document.getElementById('importQ').addEventListener('click', ()=>{
+      alert('Import CSV demo: expected format: question,type,options(answer for mcq)');
+    });
+
+    document.getElementById('export').addEventListener('click', ()=>{
+      const exams = JSON.parse(localStorage.getItem('exams')||'[]');
+      const blob = new Blob([JSON.stringify(exams,null,2)],{type:'application/json'});
+      const url = URL.createObjectURL(blob);
+      const a=document.createElement('a'); a.href=url; a.download='exams.json'; a.click();
+    });
+
+    document.getElementById('duplicate').addEventListener('click', ()=>{
+      const exams=JSON.parse(localStorage.getItem('exams')||'[]');
+      if(exams.length===0) return alert('No exams to duplicate');
+      exams.push(JSON.parse(JSON.stringify(exams[exams.length-1]))); localStorage.setItem('exams',JSON.stringify(exams));
+      alert('Duplicated last exam (demo)');
+    });
+
+    renderQuestions();
+    document.getElementById('helpBtn').addEventListener('click', ()=>alert('Create timed or untimed exams. In production, POST the exam JSON to your backend.'));
+    document.getElementById('scheduleBtn').addEventListener('click', ()=>{
+      if(!document.getElementById('date').value) return alert('Select date/time first');
+      alert('Exam scheduled for '+document.getElementById('date').value);
+    });
+  </script>
+</body>
+</html>

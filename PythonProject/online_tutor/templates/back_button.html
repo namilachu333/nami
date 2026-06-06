@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Back Button</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 40px;
+      background: #12001e;
+      font-family: "Poppins", sans-serif;
+      color: white;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: auto;
+      background: #1d0030;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 0 20px rgba(142, 45, 197, 0.6);
+    }
+
+    h2 {
+      text-align: center;
+      font-weight: 600;
+      color: #e9c6ff;
+      letter-spacing: 1px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #6a0dad;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 30px;
+      font-size: 15px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s ease;
+      border: 2px solid transparent;
+      margin-top: 20px;
+    }
+
+    .back-btn:hover {
+      background: #4b007d;
+      border-color: #d9a6ff;
+      transform: scale(1.05);
+    }
+
+    .info-box {
+      margin-top: 20px;
+      padding: 15px;
+      background: #270044;
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.6;
+      border-left: 4px solid #a043ff;
+    }
+
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h2>Universal Back Button</h2>
+
+  <!-- This will take user safely to the previous page without resubmitting form -->
+  <a href="{{ request.META.HTTP_REFERER|default:'/' }}" class="back-btn">⬅ Back</a>
+
+  <div class="info-box">
+    <p><strong>How it works:</strong></p>
+    <ul>
+      <li>No more “Resubmit Form?” popup</li>
+      <li>No ERR_CACHE_MISS error</li>
+      <li>Safe back navigation using GET request</li>
+      <li>Works on any page: login, signup, dashboard, forms</li>
+      <li>Beautiful dark purple theme</li>
+    </ul>
+  </div>
+
+  <div class="info-box">
+    <p><strong>To use this in any page:</strong></p>
+    <code>{% include 'back_button.html' %}</code>
+    <p>This will automatically load a safe back button anywhere in your project.</p>
+  </div>
+
+</div>
+
+</body>
+</html>

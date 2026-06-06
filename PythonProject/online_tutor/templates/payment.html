@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | Online Tutor</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(135deg, #5e1b8c, #8c3fff, #b57fff);
+            color: #fff;
+            animation: glow 6s infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 100% 50%; }
+        }
+
+        .container {
+            width: 90%;
+            max-width: 900px;
+            margin: 40px auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 0 30px rgba(255,255,255,0.2);
+        }
+
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px #fff;
+        }
+
+        .course-card {
+            background: rgba(255,255,255,0.15);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            transition: 0.4s;
+        }
+
+        .course-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 20px #fff;
+        }
+
+        .course-card img {
+            width: 120px;
+            height: 120px;
+            border-radius: 15px;
+        }
+
+        .btn {
+            background: #fff;
+            color: #5e1b8c;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #d9b3ff;
+        }
+
+        .qr-box {
+            text-align: center;
+            padding: 25px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .qr-box img {
+            width: 250px;
+            border: 10px solid #fff;
+            border-radius: 15px;
+        }
+
+        .invoice-box {
+            margin-top: 30px;
+            background: rgba(255,255,255,0.12);
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .success-btn, .fail-btn {
+            width: 45%;
+            padding: 15px;
+            background: #fff;
+            color: #5e1b8c;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            margin: 10px 2%;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .success-btn:hover {
+            background: #a6ffce;
+        }
+
+        .fail-btn:hover {
+            background: #ffb3b3;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Payment Portal</h1>
+
+        <!-- Course Selection -->
+        <h2>Select Your Course</h2>
+
+        <div class="course-card">
+            <img src="https://img.freepik.com/free-vector/digital-marketing-illustration_23-2148908860.jpg" alt="">
+            <div>
+                <h3>Digital Marketing</h3>
+                <p>Become a full digital marketing expert.</p>
+                <a href="../../digital/" class="btn">View Course</a>
+            </div>
+        </div>
+
+        <div class="course-card">
+            <img src="https://img.freepik.com/free-vector/data-science-concept-illustration_114360-1261.jpg" alt="">
+            <div>
+                <h3>Data Science</h3>
+                <p>Python, ML, AI & Visualization.</p>
+                <a href="../../data/" class="btn">View Course</a>
+            </div>
+        </div>
+
+        <div class="course-card">
+            <img src="https://img.freepik.com/free-vector/cyber-security-illustration_114360-695.jpg" alt="">
+            <div>
+                <h3>CyberSecurity</h3>
+                <p>Ethical Hacking & Pen Testing.</p>
+                <a href="../../cyber/" class="btn">View Course</a>
+            </div>
+        </div>
+
+        <div class="course-card">
+            <img src="https://img.freepik.com/free-vector/python-programming-language-concept_23-2147842662.jpg" alt="">
+            <div>
+                <h3>Python & Django</h3>
+                <p>Full-stack Development.</p>
+                <a href="../../python/" class="btn">View Course</a>
+            </div>
+        </div>
+
+        <div class="course-card">
+            <img src="https://img.freepik.com/free-vector/artificial-intelligence-concept_23-2148870705.jpg" alt="">
+            <div>
+                <h3>Artificial Intelligence</h3>
+                <p>Deep Learning + Neural Networks.</p>
+                <a href="../../artificial/" class="btn">View Course</a>
+            </div>
+        </div>
+
+        <!-- QR Scanner -->
+        <div class="qr-box">
+            <h2>Scan & Pay</h2>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=upi://pay?pa=yourupi@oksbi" alt="QR Code">
+        </div>
+
+
+        <!-- Success / Failure Buttons -->
+        <div style="text-align: center; margin-top: 20px;">
+            <button class="success-btn">Payment Success </button>
+            <button class="fail-btn">Payment Failed </button>
+        </div>
+
+    </div>
+
+</body>
+</html>

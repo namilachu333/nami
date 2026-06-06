@@ -1,0 +1,170 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports | Online Tutor Platform</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #6a00ff, #c400ff, #ff00c8);
+            background-size: 300% 300%;
+            animation: magicBG 10s ease infinite;
+            color: white;
+        }
+
+        @keyframes magicBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 60px auto;
+            background: rgba(255, 255, 255, 0.12);
+            padding: 35px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.35);
+            animation: float 4s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0); }
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px #fff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            color: white;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            text-align: left;
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.25);
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.08);
+            cursor: pointer;
+        }
+
+        /* Magical Button */
+        .magic-btn {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 16px 42px;
+            font-size: 20px;
+            font-weight: 600;
+            background: linear-gradient(45deg, #ff0099, #ff6600);
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            box-shadow: 0 0 22px rgba(255,0,150,0.7);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 12px #ff0099; }
+            to { box-shadow: 0 0 28px #ff8800; }
+        }
+
+        /* Floating Phone Button */
+        .phone-btn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            background: linear-gradient(45deg, #00ffcc, #008cff);
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 28px rgba(0,255,255,0.7);
+            animation: pulse 2s infinite ease-in-out;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .phone-btn i {
+            color: white;
+            font-size: 28px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+    </style>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>📊 Student Reports</h1>
+
+    <table>
+        <tr>
+            <th>Student Name</th>
+            <th>Course</th>
+            <th>Progress</th>
+            <th>Status</th>
+        </tr>
+
+        <tr>
+            <td>John</td>
+            <td>Cyber Security</td>
+            <td>85%</td>
+            <td>Active</td>
+        </tr>
+
+        <tr>
+            <td>Michael</td>
+            <td>Data Science</td>
+            <td>60%</td>
+            <td>Needs Attention</td>
+        </tr>
+    </table>
+
+    <!-- Working PDF Download Button -->
+    <a href="{% url 'download_report' %}" class="magic-btn">Download Full Report</a>
+</div>
+
+<!-- Floating Phone Button -->
+<a href="tel:+919876543210" class="phone-btn">
+    <i class="fa-solid fa-phone"></i>
+</a>
+
+</body>
+</html>

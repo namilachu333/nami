@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Admin Dashboard | Tutors & Messages</title>
+<style>
+:root {
+  --bg1: #210035;
+  --bg2: #3b007d;
+  --accent: #b57bff;
+  --light: #f5e9ff;
+  --card: rgba(255,255,255,0.08);
+  --border: rgba(255,255,255,0.14);
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(180deg, var(--bg1), var(--bg2));
+  font-family: "Poppins", sans-serif;
+  color: white;
+}
+
+header {
+  background: linear-gradient(90deg, #5a00b8, #a500ff);
+  padding: 1.2rem;
+  text-align: center;
+  font-size: 1.7rem;
+  font-weight: 700;
+}
+
+.container { max-width: 1250px; margin:auto; padding:20px; }
+
+.section-title { font-size:1.6rem; font-weight:600; margin-bottom:10px; padding-left:5px; border-left:4px solid var(--accent); }
+
+.panel {
+  background: var(--card);
+  padding: 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  margin-bottom: 2rem;
+}
+
+.grid { display:grid; grid-template-columns:350px 1fr; gap:20px; }
+.msg-item {
+  background: rgba(255,255,255,0.12);
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.msg-item:hover { background: rgba(255,255,255,0.18); }
+.msg-item .sub { font-size: 13px; color: #c9b4ff; }
+
+textarea, input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 0;
+  outline: none;
+  margin-bottom: 10px;
+}
+
+.btn {
+  background: var(--accent);
+  color: #240046;
+  padding: 10px 15px;
+  border-radius: 10px;
+  border: 0;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  transition: 0.3s;
+}
+.btn:hover { background: #d1a6ff; transform: scale(1.03); }
+
+.ticket-box { background:white; color:#25003f; padding:12px; border-radius:10px; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background: #3a0060;
+  border-radius: 12px;
+  overflow: hidden;
+}
+th, td { text-align:left; padding:1rem; }
+th { background:#4b007d; font-weight:600; }
+tr:nth-child(even) { background:#330047; }
+tr:hover { background:#5c0097; transition:0.3s; }
+
+.status-approved { color:#00ff8c; }
+.status-pending { color:#ffcc66; }
+.status-rejected { color:#ff5b5b; }
+
+@media(max-width:850px) { .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header>Admin Dashboard — Tutor Management & Messages</header>
+
+<div class="container">
+
+  <!-- ===== TUTOR MANAGEMENT ===== -->
+  <h2 class="section-title">Manage Tutors</h2>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;">
+      <input class="search-input" id="searchTutor" placeholder="Search tutors..." style="padding:10px;border-radius:10px;border:0;background:#4b007d;color:white;" />
+      <button class="btn" onclick="addTutor()">+ Add Tutor</button>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Name</th><th>Email</th><th>Subject</th><th>Status</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="tutorTable"></tbody>
+    </table>
+  </div>
+
+  <!-- ===== TUTOR MESSAGES ===== -->
+  <h2 class="section-title">Tutor Messages</h2>
+  <div class="panel grid">
+
+    <!-- Inbox -->
+    <div>
+      <h3>Inbox</h3>
+      <div id="inbox"></div>
+    </div>
+
+    <!-- Message Details -->
+    <div>
+      <h3>Message Details</h3>
+      <div id="msgBox" style="min-height:200px;"><p style="color:#cdbaff;">Select a message to view.</p></div>
+      <h3 style="margin-top:20px;">Reply to Tutor</h3>
+      <textarea id="replyMsg" rows="4" placeholder="Type your reply..."></textarea>
+      <button class="btn" onclick="sendReply()">Send Reply</button>
+      <div id="replyStatus" style="padding-top:10px;color:#9affd6;font-size:14px;"></div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ===== SAMPLE TUTORS ===== */
+let tutors = [
+  {id:"T1001", name:"Priya", email:"priya@tutor.com", subject:"AI & Data Science", status:"Approved"},
+  {id:"T1002", name:"Rahul", email:"rahul@tutor.com", subject:"Python & Django", status:"Pending"}
+];
+localStorage.setItem("tutors", JSON.stringify(tutors));
+
+function loadTutors() {
+  const data = JSON.parse(localStorage.getItem("tutors") || "[]");
+  tutorTable.innerHTML = data.map((t, i) => `
+    <tr>
+      <td>${t.id}</td>
+      <td>${t.name}</td>
+      <td>${t.email}</td>
+      <td>${t.subject}</td>
+      <td class="status-${t.status.toLowerCase()}">${t.status}</td>
+      <td>
+        <button class="btn" onclick="updateTutor('${t.id}')">Update</button>
+        <button class="btn" onclick="removeTutor('${t.id}')">Remove</button>
+      </td>
+    </tr>
+  `).join("");
+}
+loadTutors();
+
+/* ===== ADD TUTOR ===== */
+function addTutor() {
+  const name = prompt("Tutor Name:");
+  if(!name) return;
+  const email = prompt("Tutor Email:");
+  if(!email) return;
+  const subject = prompt("Subject:");
+  if(!subject) return;
+  const status = prompt("Status (Approved/Pending/Rejected):","Pending");
+  const id = "T"+(Math.floor(Math.random()*9000)+1000);
+  tutors.push({id,name,email,subject,status});
+  localStorage.setItem("tutors", JSON.stringify(tutors));
+  loadTutors();
+}
+
+/* ===== UPDATE TUTOR ===== */
+function updateTutor(id) {
+  const tutor = tutors.find(t=>t.id===id);
+  if(!tutor) return;
+  tutor.name = prompt("Tutor Name:", tutor.name) || tutor.name;
+  tutor.email = prompt("Tutor Email:", tutor.email) || tutor.email;
+  tutor.subject = prompt("Subject:", tutor.subject) || tutor.subject;
+  tutor.status = prompt("Status (Approved/Pending/Rejected):", tutor.status) || tutor.status;
+  localStorage.setItem("tutors", JSON.stringify(tutors));
+  loadTutors();
+}
+
+/* ===== REMOVE TUTOR ===== */
+function removeTutor(id) {
+  if(!confirm("Remove this tutor?")) return;
+  tutors = tutors.filter(t=>t.id!==id);
+  localStorage.setItem("tutors", JSON.stringify(tutors));
+  loadTutors();
+}
+
+/* ===== SAMPLE INBOX DATA ===== */
+let messages = [
+  {id:1, tutor:"Rahul Kumar", email:"rahul@tutor.com", topic:"Course Issue", ref:"DS105", message:"Student is inactive for last 3 days.", time:"2025-12-02"},
+  {id:2, tutor:"Anjali", email:"anjali@tutor.com", topic:"Technical Issue", ref:"None", message:"Zoom link not working for morning class.", time:"2025-12-02"}
+];
+localStorage.setItem("messages", JSON.stringify(messages));
+
+function loadInbox() {
+  const data = JSON.parse(localStorage.getItem("messages"));
+  inbox.innerHTML = data.map(m => `
+    <div class="msg-item" onclick="openMsg(${m.id})">
+      <strong>${m.tutor}</strong><br>
+      <div class="sub">${m.topic} • ${m.time}</div>
+    </div>
+  `).join("");
+}
+loadInbox();
+
+function openMsg(id) {
+  const data = JSON.parse(localStorage.getItem("messages"));
+  const msg = data.find(x => x.id === id);
+  msgBox.innerHTML = `
+    <div class="ticket-box">
+      <strong>From:</strong> ${msg.tutor}<br>
+      <strong>Email:</strong> ${msg.email}<br>
+      <strong>Topic:</strong> ${msg.topic}<br>
+      <strong>Reference:</strong> ${msg.ref}<br>
+      <strong>Date:</strong> ${msg.time}<br><br>
+      <strong>Message:</strong><br>${msg.message}
+    </div>
+  `;
+  sessionStorage.setItem("activeMsg", id);
+}
+
+function sendReply() {
+  const active = sessionStorage.getItem("activeMsg");
+  if(!active) return alert("Select a message first!");
+  const text = replyMsg.value.trim();
+  if(!text) return alert("Reply message is empty!");
+  replyStatus.textContent = "Reply sent successfully ✔";
+  replyMsg.value = "";
+}
+</script>
+
+</body>
+</html>

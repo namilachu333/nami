@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificates | Instructor Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f3f0ff;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(90deg, #7b2ff7, #f107a3);
+            padding: 30px 20px;
+            color: #fff;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .certificates {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .certificate-card {
+            background: #fff;
+            border-radius: 15px;
+            padding: 25px 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .certificate-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px rgba(0,0,0,0.12);
+        }
+
+        .certificate-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #7b2ff7;
+        }
+
+        .certificate-card p {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .manage-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #7b2ff7;
+            color: #fff;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+
+        .manage-btn:hover {
+            background: #f107a3;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        @media (max-width: 768px) {
+            .certificates {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Certificates</h1>
+        <p>Approve or view certificates for your students.</p>
+    </header>
+
+    <div class="container">
+        <div class="certificates">
+            <!-- Certificate 1 -->
+            <div class="certificate-card">
+                <h3>John Doe</h3>
+                <p>Course: Digital Marketing</p>
+                <p>Status: Pending Approval</p>
+                <a href="manage_certificates.html" class="manage-btn">Manage Certificates</a>
+            </div>
+
+            <!-- Certificate 2 -->
+            <div class="certificate-card">
+                <h3>Jane Smith</h3>
+                <p>Course: Data Science</p>
+                <p>Status: Approved</p>
+                <a href="manage_certificates.html" class="manage-btn">Manage Certificates</a>
+            </div>
+
+            <!-- Certificate 3 -->
+            <div class="certificate-card">
+                <h3>Michael Lee</h3>
+                <p>Course: Cyber Security</p>
+                <p>Status: Pending Approval</p>
+                <a href="manage_certificates.html" class="manage-btn">Manage Certificates</a>
+            </div>
+
+            <!-- Certificate 4 -->
+            <div class="certificate-card">
+                <h3>Emily Johnson</h3>
+                <p>Course: Python & Django</p>
+                <p>Status: Approved</p>
+                <a href="manage_certificates.html" class="manage-btn">Manage Certificates</a>
+            </div>
+
+            <!-- Certificate 5 -->
+            <div class="certificate-card">
+                <h3>David Brown</h3>
+                <p>Course: Artificial Intelligence</p>
+                <p>Status: Pending Approval</p>
+                <a href="manage_certificates.html" class="manage-btn">Manage Certificates</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2025 Certificates Dashboard. All Rights Reserved.
+    </footer>
+
+</body>
+</html>

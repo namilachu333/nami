@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Certificate |Academy</title>
+
+  <style>
+    :root {
+      --bg1: #0b0223;
+      --bg2: #1c0042;
+      --card: #150032;
+      --text: #f7eaff;
+      --accent: #b083ff;
+      --accent2: #d7c1ff;
+      --border: #caa8ff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, var(--bg1), var(--bg2));
+      padding: 40px 16px;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 950px;
+      background: var(--card);
+      padding: 40px;
+      border-radius: 20px;
+      border: 2px solid var(--border);
+      box-shadow: 0 0 35px rgba(176, 130, 255, 0.4);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 36px;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    h3 {
+      font-size: 18px;
+      margin-bottom: 25px;
+      opacity: 0.8;
+    }
+
+    .cert-box {
+      margin-top: 20px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 32px;
+      border: 1px solid rgba(255,255,255,0.12);
+      text-align: center;
+    }
+
+    .label {
+      font-size: 16px;
+      opacity: 0.7;
+      margin-bottom: 6px;
+    }
+
+    .value {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 22px;
+      color: white;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--accent);
+      background: #220044;
+      color: white;
+      margin-bottom: 22px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .row {
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 12px 18px;
+      font-size: 15px;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: 0.2s;
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #000;
+    }
+    .btn.primary:hover {
+      background: #c7a3ff;
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border: 2px solid var(--accent2);
+      color: var(--accent2);
+    }
+    .btn.ghost:hover {
+      background: rgba(255,255,255,0.12);
+    }
+
+    footer {
+      margin-top: 20px;
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    @media (max-width: 650px) {
+      .value { font-size: 22px; }
+      h1 { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Certificate of Completion</h1>
+  <h3> Academy Professional Certification</h3>
+
+  <div class="cert-box">
+
+    <div class="label">This certificate is proudly presented to</div>
+    <div class="value" id="studentName">Student Name</div>
+
+    <div class="label">Course Successfully Completed</div>
+
+    <select id="courseName">
+      <option>Artificial Intelligence</option>
+      <option>Cyber Security</option>
+      <option>Data Science</option>
+      <option>Digital Marketing</option>
+      <option>Python & Django</option>
+    </select>
+
+    <div class="label">Course Duration</div>
+    <div class="value">5 Months</div>
+
+    <div class="label">Completion Date</div>
+    <div class="value" id="completionDate">01/12/2025</div>
+
+  </div>
+
+  <div class="row">
+    <button class="btn primary" id="downloadBtn">Download Certificate</button>
+    <button class="btn ghost" onclick="history.back()">⬅ Back</button>
+  </div>
+
+  <footer>Trendy Academy • Student Certification • Auto-generated Certificate</footer>
+
+</div>
+
+<script>
+  document.getElementById("downloadBtn").addEventListener("click", function () {
+    alert("Certificate download feature coming soon!");
+  });
+</script>
+
+</body>
+</html>

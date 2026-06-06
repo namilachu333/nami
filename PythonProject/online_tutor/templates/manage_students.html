@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh Tutor Dashboard — Manage Students & Projects</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #1b1530, #2d2250);
+      color: #f0f0f0;
+    }
+
+    /* Logout Button */
+    .logout-btn {
+      display: inline-block;
+      background: linear-gradient(135deg, #6f4cd4, #8d63ff);
+      padding: 12px 28px;
+      color: white;
+      font-weight: 600;
+      border-radius: 15px;
+      text-decoration: none;
+      font-size: 1.1rem;
+      box-shadow: 0px 0px 15px rgba(140, 90, 255, 0.7);
+      transition: 0.3s ease-in-out;
+      border: 2px solid #bfa4ff;
+      margin-top: 20px;
+    }
+    .logout-btn:hover {
+      background: linear-gradient(135deg, #8d63ff, #a77bff);
+      box-shadow: 0px 0px 22px rgba(180, 130, 255, 0.9);
+      transform: scale(1.08);
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    .section {
+      margin-top: 20px;
+      background: #2c2345;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 3px 10px rgba(0,0,0,0.25);
+    }
+
+    .section h3 {
+      color: #d8b4ff;
+      margin-bottom: 12px;
+    }
+
+    /* Live Classes List */
+    .live-class-list li {
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+    .time-box {
+      background: #5a3ea6;
+      padding: 6px 14px;
+      border-radius: 8px;
+      color: #fff;
+      margin-left: 10px;
+      display: inline-block;
+      transition: 0.25s ease;
+      box-shadow: 0 0 6px rgba(106, 76, 191, 0.5);
+    }
+    .time-box:hover {
+      background: #754ccf;
+      box-shadow: 0 0 12px rgba(145, 110, 255, 0.7);
+      transform: translateY(-2px);
+    }
+
+    button.action-btn {
+      background: #6f4cd4;
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-bottom: 10px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    button.action-btn:hover { background: #8d63ff; }
+
+    input[type="text"], input[type="file"], textarea {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: none;
+      background: #3a2c5a;
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+    textarea:focus, input[type="text"]:focus { outline: 2px solid #8d63ff; }
+
+    /* Zoom Popup */
+    .zoom-popup {
+      display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+      background:rgba(0,0,0,0.7); backdrop-filter:blur(4px); z-index:999;
+    }
+    .zoom-popup-box {
+      background:#2d0052; color:#fff; width:90%; max-width:350px; padding:25px;
+      margin:12% auto; border-radius:15px; text-align:center;
+    }
+    .zoom-popup-box a {
+      display:inline-block; padding:10px 20px; background:#a55bff;
+      color:white; border-radius:10px; font-weight:600; text-decoration:none;
+      margin-top:10px;
+    }
+    .zoom-popup-box a:hover { background:#c18aff; }
+  </style>
+</head>
+<body>
+
+  <!-- Logout Button -->
+   <!-- Working back Button -->
+        <style>
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #8b5cf6; /* Light violet */
+  color: white;
+  padding: 4px 10px;  /* Small size */
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background: #6d28d9; /* Dark violet on hover */
+  transform: scale(1.05);
+  border-color: #d8b4fe;
+}
+</style>
+
+<div style="text-align: center; margin-top: 10px;">
+    <a href="/tutor/dashboard/" class="back-btn">📖 Back</a>
+</div>
+
+  <main>
+
+    <!-- Daily Live Classes -->
+    <div class="section">
+      <h3>Daily Live Classes (Tutor)</h3>
+      <ul class="live-class-list">
+         <li><strong>Data science:</strong>
+          <a href="https://zoom.us/j/1111111111" target="_blank">
+            <span class="time-box">10:00 AM – 11:00 AM</span>
+          </a>
+        </li>
+        <li><strong>Artificial Intelligence:</strong>
+          <a href="https://zoom.us/j/1111111111" target="_blank">
+            <span class="time-box">10:00 AM – 11:00 AM</span>
+          </a>
+        </li>
+        <li><strong>Cyber Security:</strong>
+          <a href="https://zoom.us/j/2222222222" target="_blank">
+            <span class="time-box">10:00 AM – 11:00 AM</span>
+          </a>
+        </li>
+        <li><strong>Python & Django:</strong>
+          <a href="https://zoom.us/j/3333333333" target="_blank">
+            <span class="time-box">10:00 AM – 11:00 AM</span>
+          </a>
+        </li>
+        <li><strong>Digital Marketing & Data Science:</strong>
+          <a href="https://zoom.us/j/4444444444" target="_blank">
+            <span class="time-box">10:00 AM – 11:00 AM</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Exam Sheet -->
+    <div class="section">
+      <h3>Exam Sheet</h3>
+      <button class="action-btn" onclick="showZoom('https://zoom.us/j/5555555555')">Join Live Exam (Zoom)</button>
+    </div>
+
+    <!-- Project Checking -->
+    <div class="section">
+      <h3>Student Projects</h3>
+      <input type="text" placeholder="Paste student project link here">
+      <input type="file">
+      <button class="action-btn">Check Project</button>
+    </div>
+
+    <!-- Live Session -->
+    <div class="section">
+      <h3>Live Session</h3>
+      <button class="action-btn" onclick="showZoom('https://zoom.us/j/6666666666')">Join Live Session</button>
+    </div>
+
+    <!-- Doubt Session -->
+    <div class="section">
+      <h3>Doubt Session</h3>
+      <textarea rows="3" placeholder="Type your response to student doubts..."></textarea>
+      <button class="action-btn">Send Reply</button>
+    </div>
+
+  </main>
+
+  <!-- Zoom Popup -->
+  <div id="zoomPopup" class="zoom-popup">
+    <div class="zoom-popup-box">
+      <span onclick="closeZoom()" style="float:right; cursor:pointer; font-size:22px;">&times;</span>
+      <h2>Join Zoom</h2>
+      <p>Click below to enter Zoom session.</p>
+      <a id="zoomLink" href="#" target="_blank">Join Zoom Meeting</a>
+    </div>
+  </div>
+
+  <script>
+    function showZoom(link) {
+      document.getElementById("zoomPopup").style.display = "block";
+      document.getElementById("zoomLink").href = link;
+    }
+    function closeZoom() { document.getElementById("zoomPopup").style.display = "none"; }
+  </script>
+
+</body>
+</html>

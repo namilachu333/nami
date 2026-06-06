@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Tutor — Get Help from Your Assigned Tutor</title>
+  <style>
+    :root{
+      --bg:#0f0b16;
+      --card:#1b1530;
+      --muted:#bfb8d6;
+      --accent1:#9b5cff;
+      --accent2:#6a43ff;
+      --glass: rgba(255,255,255,0.04);
+      --soft: rgba(255,255,255,0.06);
+      --radius:12px;
+      font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:linear-gradient(180deg,#0b0812 0%,#0f0b16 100%);color:#eef;padding:28px}
+    .wrap{max-width:980px;margin:0 auto;display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+    header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:var(--radius);border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+
+    form.contact{display:flex;flex-direction:column;gap:12px}
+    label{font-size:13px;color:var(--muted)}
+    input[type=text], input[type=email], select, textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:rgba(255,255,255,0.02);color:#fff;font-size:14px}
+    textarea{min-height:140px;resize:vertical}
+    .row{display:flex;gap:12px}
+    .row .col{flex:1}
+
+    .tutor-info{display:flex;gap:12px;align-items:center}
+    .tutor-avatar{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg, rgba(155,92,255,0.18), rgba(106,67,255,0.14));display:grid;place-items:center;font-weight:700}
+    .tutor-meta small{display:block;color:var(--muted);font-size:12px}
+
+    .btn{display:inline-flex;gap:10px;align-items:center;background:linear-gradient(90deg,var(--accent1),var(--accent2));padding:10px 14px;border-radius:10px;border:none;color:white;font-weight:600;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    .messages{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+    .msg{padding:10px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+    .msg.me{align-self:flex-end;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#081224}
+
+    .side .card{display:flex;flex-direction:column;gap:12px}
+    .assign-list{display:flex;flex-direction:column;gap:8px}
+    .assign-item{display:flex;gap:10px;align-items:center;padding:8px;border-radius:8px;background:var(--soft)}
+
+    footer{grid-column:1/-1;margin-top:14px;color:var(--muted);font-size:13px}
+
+    @media (max-width:900px){.wrap{grid-template-columns:1fr;padding:12px}.side{order:2}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Contact Tutor</h1>
+        <p class="lead">Have questions? Get help from your assigned tutor.</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <button class="btn" id="newConv">New Message</button>
+        <button class="btn ghost" id="helpBtn">Help</button>
+      </div>
+    </header>
+
+    <main class="card">
+      <div class="tutor-info">
+        <div class="tutor-avatar">AT</div>
+        <div class="tutor-meta">
+          <div style="font-weight:700">Assigned Tutor — Alex Thomas</div>
+          <small class="stat">Online · Replies usually within 2 hours</small>
+        </div>
+      </div>
+
+      <form class="contact" id="contactForm" onsubmit="return handleSend(event)">
+        <div class="row">
+          <div class="col">
+            <label for="name">Your name</label>
+            <input id="name" type="text" placeholder="e.g., Namitha" required />
+          </div>
+          <div class="col">
+            <label for="email">Your email</label>
+            <input id="email" type="email" placeholder="you@example.com" required />
+          </div>
+        </div>
+
+        <label for="subject">Subject</label>
+        <input id="subject" type="text" placeholder="Short summary (e.g., Doubt in Module 3)" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" placeholder="Write your message to your tutor..." required></textarea>
+
+        <label for="priority">Priority</label>
+        <select id="priority">
+          <option value="normal">Normal</option>
+          <option value="urgent">Urgent</option>
+          <option value="low">Low</option>
+        </select>
+
+        <div style="display:flex;gap:8px;align-items:center">
+          <label style="margin:0;font-size:13px;color:var(--muted)">Attach file</label>
+          <input id="attach" type="file" />
+        </div>
+
+        <div style="display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:6px">
+          <div style="color:var(--muted);font-size:13px">Need immediate help? Use live chat.</div>
+          <div style="display:flex;gap:8px">
+            <button type="button" class="btn ghost" onclick="saveDraft()">Save draft</button>
+            <button class="btn" type="submit">Message</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="messages" id="messages">
+        <div class="msg">
+          <strong>Alex:</strong>
+          <div style="margin-top:6px;color:var(--muted);font-size:13px">Hi! Share the exact error and a screenshot if possible.</div>
+        </div>
+      </div>
+    </main>
+
+    <aside class="side">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div style="font-weight:700">Your Tutors</div>
+          <small class="stat" style="color:var(--muted)">Available now</small>
+        </div>
+        <div class="assign-list">
+          <div class="assign-item"><div class="tutor-avatar" style="width:40px;height:40px">AT</div><div style="font-weight:700">Alex Thomas<small style="display:block;color:var(--muted)">Frontend</small></div></div>
+          <div class="assign-item"><div class="tutor-avatar" style="width:40px;height:40px">SM</div><div style="font-weight:700">Sana Mehra<small style="display:block;color:var(--muted)">DB / SQL</small></div></div>
+          <div class="assign-item"><div class="tutor-avatar" style="width:40px;height:40px">RK</div><div style="font-weight:700">Ravi Kumar<small style="display:block;color:var(--muted)">Flutter</small></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div style="font-weight:700">Quick Links</div>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">
+          <button class="btn ghost" onclick="alert('Open Conversations')">My Conversations</button>
+          <button class="btn ghost" onclick="alert('Open FAQ')">FAQ</button>
+          <button class="btn ghost" onclick="alert('Open Schedule')">Book Session</button>
+        </div>
+      </div>
+    </aside>
+
+    <footer>Tip: Fill in your name and a concise subject to help your tutor respond faster.</footer>
+  </div>
+
+  <script>
+    function appendMessage(author, text, isMe=false){
+      const container = document.getElementById('messages');
+      const div = document.createElement('div');
+      div.className = 'msg' + (isMe ? ' me' : '');
+      div.innerHTML = `<strong>${author}:</strong><div style="margin-top:6px;color:${isMe ? '#081224' : 'var(--muted)'};font-size:13px">${text}</div>`;
+      container.appendChild(div);
+      container.scrollTop = container.scrollHeight;
+    }
+
+    function handleSend(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const subj = document.getElementById('subject').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      if(!name || !subj || !msg) return alert('Please complete all fields');
+
+      appendMessage(name, msg, true);
+      // simulate tutor reply
+      setTimeout(()=>appendMessage('Alex', 'Thanks — I will check and get back to you within 2 hours.'), 900);
+      document.getElementById('contactForm').reset();
+    }
+
+    function saveDraft(){
+      const draft = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        subject: document.getElementById('subject').value,
+        message: document.getElementById('message').value
+      };
+      localStorage.setItem('contactDraft', JSON.stringify(draft));
+      alert('Draft saved locally');
+    }
+
+    document.getElementById('newConv').addEventListener('click', ()=>{
+      document.getElementById('name').focus();
+    });
+
+    // load draft if present
+    window.addEventListener('load', ()=>{
+      const d = localStorage.getItem('contactDraft');
+      if(d){
+        try{
+          const obj = JSON.parse(d);
+          document.getElementById('name').value = obj.name || '';
+          document.getElementById('email').value = obj.email || '';
+          document.getElementById('subject').value = obj.subject || '';
+          document.getElementById('message').value = obj.message || '';
+        }catch(e){}
+      }
+    });
+  </script>
+</body>
+</html>

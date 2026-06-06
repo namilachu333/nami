@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses | Online Tutor Platform</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #4b0082, #8a2be2);
+      margin: 0;
+      padding: 0;
+      color: #fff;
+    }
+
+    /* Header */
+    .header {
+      position: relative;
+      text-align: center;
+      padding: 20px 0;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 0 0 20px 20px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      color: #fff;
+      margin: 0;
+    }
+
+    .header p {
+      font-size: 16px;
+      color: #eee;
+      margin-top: 6px;
+    }
+
+    /* Exit Button */
+    .exit-btn {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #ff4d4d;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .exit-btn:hover {
+      background: #ff1a1a;
+    }
+
+    /* Cards */
+    .container {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s ease;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .card h2 {
+      color: #ffb6ff;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #eee;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background: linear-gradient(90deg, #8a2be2, #ff6fff);
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: #ddd;
+      margin: 30px 0 10px;
+    }
+  </style>
+</head>
+
+<body>
+    <style>
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: #8b5cf6; /* Light violet */
+  color: white;
+  padding: 4px 10px;  /* Small size */
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  background: #6d28d9; /* Dark violet on hover */
+  transform: scale(1.05);
+  border-color: #d8b4fe;
+}
+</style>
+<div style="text-align: center; margin-top: 10px;">
+    <a href="../../logout/" class="back-btn">📖 Back</a>
+</div>
+
+
+  <div class="container">
+    <div class="card">
+      <h2>Digital Marketing</h2>
+      <p>Master SEO, Social Media, and Digital Campaigns in 4 months.</p>
+      <a href="../../digital/" class="btn">Enroll Now</a>
+    </div>
+
+    <div class="card">
+      <h2>Data Science</h2>
+      <p>Learn Python, Machine Learning, and Data Visualization tools.</p>
+      <a href="../../data/" class="btn">Enroll Now</a>
+    </div>
+
+    <div class="card">
+      <h2>Cyber Security</h2>
+      <p>Protect systems, networks, and data with advanced security tools.</p>
+      <a href="../../cyber/" class="btn">Enroll Now</a>
+    </div>
+
+    <div class="card">
+      <h2>Python & Django</h2>
+      <p>Build full-stack web apps with Django and backend logic mastery.</p>
+      <a href="../../python/" class="btn">Enroll Now</a>
+    </div>
+
+    <div class="card">
+      <h2>Artificial Intelligence</h2>
+      <p>Understand Neural Networks, Deep Learning, and AI concepts.</p>
+      <a href="../../artificial/" class="btn">Enroll Now</a>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>© 2025 Online Tutor Platform | Learn Anytime, Anywhere</p>
+  </div>
+</body>
+</html>

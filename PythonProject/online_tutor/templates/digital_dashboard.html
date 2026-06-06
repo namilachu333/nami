@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Digital Marketing — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#2b0040; --bg2:#44005f; --accent:#ff47c2; --accent-2:#ff90e8; --muted:#f3c7ff;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Poppins,system-ui; background:linear-gradient(180deg,var(--bg1),var(--bg2)); color:white; min-height:100vh; padding:40px; display:flex; justify-content:center; align-items:center}
+    .wrapper{width:950px; max-width:95%; background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); padding:30px; border-radius:20px; box-shadow:0 10px 40px rgba(0,0,0,0.4)}
+    .header{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px}
+    .title{display:flex; gap:14px; align-items:center}
+    .logo{width:55px; height:55px; border-radius:14px; background:linear-gradient(135deg,var(--accent),var(--accent-2)); display:flex; justify-content:center; align-items:center; font-size:20px; font-weight:700; color:#44005f}
+    h1{font-size:20px; margin:0}
+    .sub{font-size:13px; color:var(--muted)}
+
+    .content{display:flex; gap:25px; margin-top:20px; flex-wrap:wrap}
+
+    .left-card{flex:0 0 360px; background:rgba(255,255,255,0.06); border-radius:16px; padding:20px; border:1px solid rgba(255,255,255,0.09)}
+    .circle{width:150px;height:150px;border-radius:50%;display:grid;place-items:center;margin:auto;background: conic-gradient(var(--accent) 0deg, var(--accent) 162deg, rgba(255,255,255,0.05) 162deg 360deg)}
+    .inner{width:105px;height:105px;border-radius:50%; background:#300046; display:flex; justify-content:center; align-items:center; flex-direction:column; border:1px solid rgba(255,255,255,0.1)}
+    .percent{font-size:24px;font-weight:700;color:var(--accent-2)}
+    .label{font-size:12px;color:var(--muted);margin-top:6px}
+
+    .btn-area{margin-top:15px; display:flex; justify-content:center; gap:10px}
+    .btn{border:none; padding:10px 16px; border-radius:10px; cursor:pointer; font-weight:600; font-size:14px}
+    .primary{background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#44005f}
+    .ghost{background:transparent; color:var(--accent-2); border:1px solid rgba(255,255,255,0.2)}
+
+    .right{flex:1; min-width:260px; display:flex; flex-direction:column; gap:18px}
+    .progress-box{background:rgba(255,255,255,0.05); padding:18px; border-radius:14px; border:1px solid rgba(255,255,255,0.1)}
+    .bar{width:100%;height:12px;border-radius:10px; background:rgba(255,255,255,0.1); overflow:hidden;position:relative}
+    .fill{height:12px;width:45%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); border-radius:10px; transition:0.9s}
+    .bar span{position:absolute; right:12px; top:50%; transform:translateY(-50%); font-size:12px; font-weight:700; color:#44005f}
+
+    @media(max-width:820px){.content{flex-direction:column; align-items:center}}
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <div class="header">
+    <div class="title">
+      <div class="logo">DM</div>
+      <div>
+        <h1>Digital Marketing</h1>
+        <div class="sub">Grow your brand smarter</div>
+      </div>
+    </div>
+    <div style="text-align:right">
+      <div class="sub">Welcome back</div>
+      <strong>Namida</strong>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <div class="left-card">
+      <div class="circle">
+        <div class="inner">
+          <div class="percent">45%</div>
+          <div class="label">Completed</div>
+        </div>
+      </div>
+
+      <div style="text-align:center; margin-top:12px">
+        <h3 style="margin-bottom:5px">Digital Marketing Basics</h3>
+        <p style="font-size:13px; color:var(--muted)">Next: Social Media Strategy • 20 min</p>
+      </div>
+
+      <div class="btn-area">
+        <button class="btn primary">Continue Course</button>
+        <button class="btn ghost">View Modules</button>
+      </div>
+    </div>
+
+    <div class="right">
+
+      <div class="progress-box">
+        <h4 style="margin-bottom:8px">Overall Progress</h4>
+        <div class="bar">
+          <div class="fill"></div>
+          <span>45%</span>
+        </div>
+      </div>
+
+      <div class="progress-box">
+        <h4 style="margin-bottom:6px">Next Lesson</h4>
+        <p style="font-size:13px;color:var(--muted); margin-bottom:10px">Social Media Strategy • 16 slides • 20min</p>
+        <button class="btn primary">Start Lesson</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", ()=>{
+    const pct = 45;
+    const deg = (pct/100)*360;
+    document.querySelector('.circle').style.background = `conic-gradient(var(--accent) 0deg, var(--accent) ${deg}deg, rgba(255,255,255,0.05) ${deg}deg 360deg)`;
+
+    const fill = document.querySelector('.fill');
+    fill.style.width = '0%';
+    setTimeout(()=> fill.style.width = pct + '%', 250);
+  });
+</script>
+
+</body>
+</html>

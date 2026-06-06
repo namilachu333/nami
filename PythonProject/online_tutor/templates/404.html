@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fbc2eb, #a18cd1);
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+        }
+        h1 {
+            font-size: 10rem;
+            font-weight: 700;
+            animation: pulse 2s infinite;
+        }
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+        a {
+            text-decoration: none;
+            color: #fff;
+            background: #ff7e5f;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+        a:hover {
+            background: #feb47b;
+        }
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        /* Decorative shapes */
+        .circle {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.2;
+        }
+        .circle.one { width: 200px; height: 200px; background: #fff; top: 10%; left: 5%; }
+        .circle.two { width: 300px; height: 300px; background: #fff; top: 70%; left: 80%; }
+        .circle.three { width: 150px; height: 150px; background: #fff; top: 50%; left: 50%; }
+    </style>
+</head>
+<body>
+    <!-- Decorative shapes -->
+    <div class="circle one"></div>
+    <div class="circle two"></div>
+    <div class="circle three"></div>
+
+    <h1>404</h1>
+    <h2>Oops! Page not found</h2>
+    <p>The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.</p>
+    <a href="{% url 'home' %}">Go to Home</a>
+</body>
+</html>

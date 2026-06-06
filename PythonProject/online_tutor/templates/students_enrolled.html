@@ -1,0 +1,217 @@
+ <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Students Enrolled — Magical Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#071022;--card:#071322;--glass:rgba(255,255,255,0.04);--accent1:#7c3aed;--accent2:#06b6d4;--muted:#9aa4b2}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:#eaf2ff;background:radial-gradient(1200px 600px at 10% 10%, rgba(124,58,237,0.08), transparent), radial-gradient(900px 400px at 90% 80%, rgba(6,182,212,0.05), transparent),var(--bg);min-height:100vh}
+
+    /* particles */
+    .sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+    .particle{position:absolute;width:8px;height:8px;border-radius:999px;background:linear-gradient(135deg,var(--accent1),var(--accent2));opacity:0.12;filter:blur(6px);animation:drift 10s linear infinite}
+    @keyframes drift{0%{transform:translateY(-10vh) translateX(0) scale(0.6)}50%{transform:translateY(40vh) translateX(20vw) scale(1.1)}100%{transform:translateY(90vh) translateX(-10vw) scale(0.6)}}
+
+    .container{position:relative;z-index:2;max-width:1100px;margin:48px auto;padding:24px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:white;box-shadow:0 10px 40px rgba(124,58,237,0.14)}
+    h1{font-size:22px;margin:0}
+    p.lead{color:var(--muted);margin:0;font-size:14px}
+
+    .grid{display:grid;grid-template-columns:1fr 340px;gap:22px;margin-top:20px}
+
+    /* left list */
+    .list{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:14px;padding:18px;box-shadow:0 10px 40px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+    .list h2{margin:0 0 10px 0}
+
+    .student-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+
+    .card{position:relative;overflow:hidden;border-radius:12px;padding:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03);transition:transform .35s cubic-bezier(.2,.9,.3,1),box-shadow .35s}
+    .card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(2,6,23,0.7)}
+
+    .meta{display:flex;align-items:center;gap:12px}
+    .avatar{width:54px;height:54px;border-radius:10px;background:linear-gradient(135deg,var(--accent2),var(--accent1));display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:18px;flex-shrink:0}
+    .info{flex:1}
+    .name{font-weight:700}
+    .course{font-size:13px;color:var(--muted);margin-top:4px}
+
+    .progress-wrap{display:flex;align-items:center;gap:12px;margin-top:12px}
+    .progress-bar{flex:1;background:rgba(255,255,255,0.03);height:10px;border-radius:999px;overflow:hidden}
+    .progress-bar .fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent1),var(--accent2));transform-origin:left;transition:width .9s cubic-bezier(.2,.9,.3,1)}
+
+    .btns{display:flex;gap:8px;margin-top:12px}
+    .btn{padding:8px 12px;border-radius:10px;text-decoration:none;font-weight:700;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#eaf2ff;cursor:pointer}
+    .btn.primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));box-shadow:0 12px 30px rgba(124,58,237,0.14);border:none}
+
+    /* right panel */
+    .side{border-radius:14px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03)}
+    .progress-circle{width:120px;height:120px;border-radius:999px;background:conic-gradient(var(--accent2) 0% 65%, rgba(255,255,255,0.03) 65% 100%);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;box-shadow:0 8px 30px rgba(6,182,212,0.06)}
+
+    .pulse{position:relative}
+    .pulse::after{content:'';position:absolute;inset:0;border-radius:999px;box-shadow:0 0 60px rgba(124,58,237,0.12);animation:pulse 2.8s ease-out infinite}
+    @keyframes pulse{0%{transform:scale(.95);opacity:.9}70%{transform:scale(1.3);opacity:0}100%{transform:scale(1.6);opacity:0}}
+
+    /* animated highlight */
+    .sparkle{position:absolute;right:-30px;top:-20px;width:120px;height:120px;background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.06), transparent 20%), linear-gradient(90deg, rgba(124,58,237,0.06), rgba(6,182,212,0.04));transform:rotate(25deg);filter:blur(6px);mix-blend-mode:screen}
+
+    footer{margin-top:22px;color:var(--muted);text-align:center}
+
+    /* responsive */
+    @media (max-width:980px){.grid{grid-template-columns:1fr}.student-grid{grid-template-columns:1fr}.side{order:2}}
+  </style>
+</head>
+<body>
+  <div class="sky" aria-hidden="true">
+    <!-- particles generated visually -->
+    <div class="particle" style="left:8%;top:-4%;animation-delay:0s;opacity:.08;width:10px;height:10px"></div>
+    <div class="particle" style="left:20%;top:-6%;animation-delay:1.6s;opacity:.06;width:8px;height:8px"></div>
+    <div class="particle" style="left:54%;top:-3%;animation-delay:0.8s;opacity:.08;width:14px;height:14px"></div>
+    <div class="particle" style="left:78%;top:-8%;animation-delay:2.2s;opacity:.05;width:9px;height:9px"></div>
+  </div>
+
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">SL</div>
+        <div>
+          <h1>Students Enrolled</h1>
+          <p class="lead">Check all your students and their course progress.</p>
+        </div>
+      </div>
+      <div>
+        <button class="btn">+ New Student</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="list">
+        <h2>Active Students</h2>
+        <div class="student-grid" id="students">
+
+          <!-- Student Card template (use server-side loop to render multiple) -->
+          <article class="card" data-progress="70">
+            <div class="meta">
+              <div class="avatar">JD</div>
+              <div class="info">
+                <div class="name">John Doe</div>
+                <div class="course">Course: Digital Marketing</div>
+              </div>
+              <div style="text-align:right;color:var(--muted);font-weight:700">70%</div>
+            </div>
+
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="fill" style="width:70%"></div></div>
+              <div><a href="../../john/" class="btn primary">View</a></div>
+            </div>
+          </article>
+
+          <article class="card" data-progress="50">
+            <div class="meta">
+              <div class="avatar">JS</div>
+              <div class="info">
+                <div class="name">Jane Smith</div>
+                <div class="course">Course: Data Science</div>
+              </div>
+              <div style="text-align:right;color:var(--muted);font-weight:700">50%</div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="fill" style="width:50%"></div></div>
+              <div><a href="../../jane/" class="btn primary">View</a></div>
+            </div>
+          </article>
+
+          <article class="card" data-progress="85">
+            <div class="meta">
+              <div class="avatar">ML</div>
+              <div class="info">
+                <div class="name">Michael Lee</div>
+                <div class="course">Course: Cyber Security</div>
+              </div>
+              <div style="text-align:right;color:var(--muted);font-weight:700">85%</div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="fill" style="width:85%"></div></div>
+              <div><a href="../../michael/" class="btn primary">View</a></div>
+            </div>
+          </article>
+
+          <article class="card" data-progress="40">
+            <div class="meta">
+              <div class="avatar">EJ</div>
+              <div class="info">
+                <div class="name">Emily Johnson</div>
+                <div class="course">Course: Python & Django</div>
+              </div>
+              <div style="text-align:right;color:var(--muted);font-weight:700">40%</div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="fill" style="width:40%"></div></div>
+              <div><a href="../../emily/" class="btn primary">View</a></div>
+            </div>
+          </article>
+
+          <article class="card" data-progress="60">
+            <div class="meta">
+              <div class="avatar">DB</div>
+              <div class="info">
+                <div class="name">David Brown</div>
+                <div class="course">Course: Artificial Intelligence</div>
+              </div>
+              <div style="text-align:right;color:var(--muted);font-weight:700">60%</div>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-bar"><div class="fill" style="width:60%"></div></div>
+              <div><a href="../../david/" class="btn primary">View</a></div>
+            </div>
+          </article>
+
+        </div>
+      </section>
+
+      <aside class="side">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+          <div>
+            <h3 style="margin:0">Overall Progress</h3>
+            <p style="margin:6px 0 0;color:var(--muted)">Average completion across all active students</p>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:12px">
+            <div class="progress-circle pulse">65%</div>
+            <div style="font-size:13px;color:var(--muted)">12 Active • 3 At-risk</div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;position:relative">
+          <div class="sparkle"></div>
+          <h4 style="margin:0 0 8px 0">Quick Actions</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+            <button class="btn">Message All</button>
+            <button class="btn">Export CSV</button>
+            <button class="btn">Send Reminders</button>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+    <footer>Tip: use server-side rendering to loop students — replace the static cards with a template loop.</footer>
+  </div>
+
+  <script>
+    // small JS to add subtle entrance animation based on data-progress
+    document.querySelectorAll('.card').forEach((c, i)=>{
+      c.style.opacity = 0;
+      c.style.transform = 'translateY(14px)';
+      setTimeout(()=>{c.style.transition = 'opacity .6s ease, transform .6s cubic-bezier(.2,.9,.3,1)';c.style.opacity=1;c.style.transform='translateY(0)';}, 120*i);
+    });
+
+    // animate progress fills with easing
+    requestAnimationFrame(()=>{
+      document.querySelectorAll('.fill').forEach(f=>{const w = f.style.width; f.style.width = '2%'; setTimeout(()=>f.style.width = w, 120)});
+    });
+  </script>
+</body>
+</html>

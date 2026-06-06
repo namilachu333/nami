@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Details | Online Tutor Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      background: #fff0f5; /* Light pink background */
+      color: #333;
+    }
+    .header {
+      background: linear-gradient(90deg, #ff6fa3, #ff99c8);
+      color: white;
+      text-align: center;
+      padding: 50px 20px;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+    }
+    .header p {
+      margin: 10px 0 0;
+      font-size: 1.2rem;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 40px 20px;
+    }
+    .course-card {
+      background: #ffe6f0; /* Pinkish card background */
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      padding: 30px;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .course-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+    }
+    .course-card i {
+      font-size: 2.5rem;
+      color: #ff3399;
+      margin-bottom: 15px;
+    }
+    .course-card h2 {
+      margin-top: 0;
+      font-size: 1.8rem;
+      color: #d6006c;
+    }
+    .course-card p {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .course-card ul {
+      list-style: none;
+      padding: 0;
+      margin: 15px 0;
+    }
+    .course-card ul li {
+      background: url('https://img.icons8.com/color/48/000000/checkmark.png') no-repeat left center;
+      background-size: 20px;
+      padding-left: 30px;
+      margin: 8px 0;
+    }
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 25px;
+      background: #ff3399;
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+    .btn:hover {
+      background: #d6006c;
+    }
+    footer {
+      background: #ff99c8;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Online Tutor Platform</h1>
+    <p>Explore Our Top IT Courses & Boost Your Career</p>
+  </div>
+
+  <div class="container">
+    <!-- Digital Marketing -->
+    <div class="course-card">
+      <i class="fa-solid fa-chart-line"></i>
+      <h2>Digital Marketing</h2>
+      <p>Master SEO, Social Media Marketing, Google Ads, and Email Campaigns to grow businesses online.</p>
+      <ul>
+        <li>Duration: 4 months</li>
+        <li>Price: ₹25,000</li>
+        <li>SEO & SEM Strategies</li>
+        <li>Email Marketing & Google Ads</li>
+        <li>Capstone Project: Launch a Marketing Campaign</li>
+      </ul>
+      <a href="../../Digital Marketing/" class="btn">Enroll Now</a>
+    </div>
+
+    <!-- Data Science -->
+    <div class="course-card">
+      <i class="fa-solid fa-database"></i>
+      <h2>Data Science</h2>
+      <p>Learn Python, Data Analysis, Machine Learning, and Data Visualization to become a data expert.</p>
+      <ul>
+        <li>Duration: 5 months</li>
+        <li>Price: ₹40,000</li>
+        <li>Python & Libraries (Pandas, NumPy)</li>
+        <li>Machine Learning Models & Algorithms</li>
+        <li>Data Visualization & Storytelling</li>
+        <li>Final Project: Build a Predictive Model</li>
+      </ul>
+      <a href="../../Data Science/" class="btn">Enroll Now</a>
+    </div>
+
+    <!-- Cyber Security -->
+    <div class="course-card">
+      <i class="fa-solid fa-shield-halved"></i>
+      <h2>Cyber Security</h2>
+      <p>Protect networks, servers, and applications with ethical hacking, penetration testing, and security tools.</p>
+      <ul>
+        <li>Duration: 6 months</li>
+        <li>Price: ₹35,000</li>
+        <li>Network & System Security</li>
+        <li>Ethical Hacking & Penetration Testing</li>
+        <li>Incident Response & Risk Management</li>
+        <li>Project: Secure a Web Application</li>
+      </ul>
+      <a href="../../Cyber Security/" class="btn">Enroll Now</a>
+    </div>
+
+    <!-- Python & Django -->
+    <div class="course-card">
+      <i class="fa-brands fa-python"></i>
+      <h2>Python & Django</h2>
+      <p>Build full-stack web applications with Python backend and Django framework mastery.</p>
+      <ul>
+        <li>Duration: 5 months</li>
+        <li>Price: ₹30,000</li>
+        <li>Python Programming Fundamentals</li>
+        <li>Django Web Framework & ORM</li>
+        <li>REST APIs & Authentication</li>
+        <li>Capstone Project: Full-Stack Web Application</li>
+      </ul>
+      <a href="../../Python & Django/" class="btn">Enroll Now</a>
+    </div>
+
+    <!-- Artificial Intelligence -->
+    <div class="course-card">
+      <i class="fa-solid fa-robot"></i>
+      <h2>Artificial Intelligence</h2>
+      <p>Understand AI, Deep Learning, Neural Networks, and build intelligent systems.</p>
+      <ul>
+        <li>Duration: 6 months</li>
+        <li>Price: ₹45,000</li>
+        <li>Introduction to AI & ML Concepts</li>
+        <li>Neural Networks & Deep Learning</li>
+        <li>Python for AI & TensorFlow Basics</li>
+        <li>Project: AI Chatbot or Image Recognition System</li>
+      </ul>
+      <a href="../../Artificial Intelligence/" class="btn">Enroll Now</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 Online Tutor Platform | Learn Anytime, Anywhere</p>
+  </footer>
+</body>
+</html>

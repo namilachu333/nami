@@ -1,0 +1,176 @@
+<!-- student_register.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Registration | Online Tutor Platform</title>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #4b0082, #8a2be2);
+      margin: 0;
+      padding: 0;
+      color: #fff;
+    }
+
+    .container {
+      max-width: 700px;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      margin: 40px auto;
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #fff;
+    }
+
+    h2 {
+      color: #f0e6ff;
+      border-left: 6px solid #ffb6ff;
+      padding-left: 10px;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      margin-bottom: 15px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    option { color: #000; }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #8a2be2, #ff6fff);
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: #ddd;
+      margin-top: 20px;
+    }
+
+    .header {
+      text-align: center;
+      padding: 20px 0;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 0 0 20px 20px;
+    }
+
+    .header h1 {
+      font-size: 28px;
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="header">
+    <h1>Online Tutor Platform</h1>
+    <p>Empowering students with flexible learning</p>
+  </div>
+
+  <div class="container">
+    <h1>Student Registration Form</h1>
+
+    <form action="../../student/register/" method="post">
+      {% csrf_token %}
+
+      <h2>Personal Information</h2>
+      <label for="name">Full Name</label>
+      <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="Enter your email" required />
+
+      <label for="phone">Phone Number</label>
+      <input type="text" id="phone" name="phone" placeholder="Enter your phone number" required />
+
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob" name="dob" required />
+
+      <label for="gender">Gender</label>
+      <select id="gender" name="gender" required>
+        <option value="">-- Select Gender --</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <h2>Education & Course Details</h2>
+      <label for="education">Education Level</label>
+      <select id="education" name="education" required>
+        <option value="">-- Select Education Level --</option>
+        <option value="High School">High School</option>
+        <option value="Undergraduate">Undergraduate</option>
+        <option value="Postgraduate">Postgraduate</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="course">Select Course</label>
+      <select id="course" name="course" required>
+        <option value="">-- Choose a Course --</option>
+        <option value="Digital Marketing">Digital Marketing</option>
+        <option value="Data Science">Data Science</option>
+        <option value="Cyber Security">Cyber Security</option>
+        <option value="Python & Django">Python & Django</option>
+        <option value="Artificial Intelligence">Artificial Intelligence</option>
+      </select>
+
+      <label for="mode">Preferred Mode</label>
+      <select id="mode" name="mode" required>
+        <option value="">-- Choose Mode --</option>
+        <option value="Online">Online</option>
+        <option value="Offline">Offline</option>
+        <option value="Self-paced">Self-paced</option>
+      </select>
+      <label>Username</label><br>
+      <input type="text" name="username"><br>
+      <label>Password</label><br>
+      <input type="password" name="password"><br>
+
+      <button type="submit" class="btn">Register Now</button>
+    </form>
+
+    <div class="footer">
+      <p>© 2025 Online Tutor Platform | Learn Anytime, Anywhere</p>
+    </div>
+  </div>
+</body>
+</html>
+```
+
+
+
